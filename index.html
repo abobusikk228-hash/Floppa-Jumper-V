@@ -215,7 +215,7 @@ input:focus{outline:3px solid var(--pb)}
 <details class="jrn"><summary>Скины</summary><div class="jbd"><p>Скины меняют только внешний вид: скорость и прыжок остаются как у персонажа. Цены от 50 до 1900 монет. Золотые скины дают золотой пистолет, а скин MGL (награда за достижение «Мастер на все руки») даёт снайперку и звук AWP. Купленное надевается в Инвентаре, а не в Магазине.</p></div></details>
 <details class="jrn"><summary>Инвентарь</summary><div class="jbd"><ul><li>Кнопка «Инвентарь» в главном меню. Магазин только продаёт, а выбрать персонажа, скин и пистолет можно в Инвентаре.</li><li>Вкладка «Персонажи»: кого ты играешь. «Скины»: во что он одет, у каждого персонажа свой набор. «Пистолеты»: чем стреляешь.</li><li>Пистолет не привязан к скину: если у тебя есть скин, к которому он прилагается, его можно взять с любым другим скином. Закрытые пистолеты в списке серые, там написано, какой скин нужен.</li><li>Купленный скин или персонаж сам не надевается, зайди в Инвентарь и нажми «Выбрать».</li></ul></div></details>
 <details class="jrn"><summary>Онлайн</summary><div class="jbd"><ul><li>В меню «Онлайн» придумай ник (от 2 до 12 символов), потом создай комнату или зайди по 4-значному коду. Есть и быстрый поиск.</li><li>В комнате до 6 игроков. Хост нажимает «Старт», и у всех одинаковые платформы и огурцы. Соперников видно как призраков с никами.</li><li>Побеждает тот, кто залез выше. Результат каждого виден в списке игроков.</li><li>Связь идёт напрямую между телефонами, нужен интернет.</li><li>В комнате есть текстовый чат. Во время забега чужие сообщения коротко показываются слева сверху.</li><li>Голосовой чат: кнопка 🎤 в комнате и справа на экране игры. Микрофон включается только когда ты сам нажмёшь на неё и разрешишь доступ. Если разрешения нет, ты просто слышишь других. Кнопка 🔊 выключает звук других игроков.</li><li>В комнатах быстрого поиска чат и голос выключены, потому что там играют незнакомые люди. Для друзей создавай комнату с кодом.</li><li>Голос идёт напрямую между телефонами и шифруется, а если прямая связь не получается, может пройти через общий ретранслятор библиотеки PeerJS. В некоторых мобильных сетях голос может не заработать.</li></ul></div></details>
-<details class="jrn"><summary>PVP на мечах</summary><div class="jbd"><ul><li>Хост жмёт «PVP», когда в комнате минимум 2 игрока. Игроки делятся на синих и красных: цвет команды виден в списке, хост может перекинуть игрока в другую команду, нажав на цвет. Можно играть 1 на 1, 2 на 2, 3 на 3 или неровно, например 3 на 2.</li><li>У каждого 100 здоровья, удар мечом отнимает 15, а с шансом 8% удар становится критическим и отнимает 30 (на месте удара вспыхивает надпись «CRITICAL HIT!!!»). В бою есть 3 пельменя: съесть (E) значит вернуть 20 здоровья.</li><li>Защита от комбо: если по тебе попали, ты на время неуязвим для всех, а каждый следующий удар подряд слабее. После третьего удара подряд ты получаешь долгий щит и отлетаешь, чтобы успеть сбежать.</li><li>Столкновение мечей: если ты ударил бойца, который тоже замахнулся на тебя (или ударил), мечи сталкиваются с искрой. 2 секунды вы оба жмёте кнопку «СИЛЬНЕЕ» (или F): шкала показывает ваши цвета, у кого за это время больше нажатий, тот побеждает. Проигравшего отбрасывает на несколько метров, над его головой крутятся звёздочки, и 1,3 секунды он оглушён. Если нажатий поровну, обоих слегка разбрасывает. Пока идёт столкновение, до вас никто не может дотянуться. Столкновение случается, только если удары совпали по времени (у соперника меч уже в ударе), и не чаще, чем раз в 5 секунд у каждого бойца; иначе удар просто попадает.</li><li>Рывок: кнопка «РЫВОК» (на ПК — Q) за 0,35 с бросает бойца на 170 пикселей (~3 метра) в ту сторону, куда ты идёшь, или куда смотришь. Нельзя во время удара, еды, оглушения и столкновения; откат 1,2 с. Другим бойцам виден шлейф.</li><li>Слэш: кнопка «СЛЭШ» (на ПК — R) пускает мечом волну вперёд на 10 метров, она бьёт первого врага на пути на 12 урона. Перезарядка 6 с, пока волна летит, кнопка превращается в «ВЕРНУТЬ». Если нажать её ещё раз, волна вернётся к тебе: ты поймаешь её мечом и вонзишь в пол, ударной волной всех рядом отбросит (врагам ещё 10 урона, а тем, кто прыгнул, не достанет), потом ты сразу вытаскиваешь меч. Если во время этого тебя ударят, до удара о пол дело не дойдёт. Волну видят все бойцы. Боты тоже пускают слэш. Звон столкновения мечей — звук парирования Хаги Ваги.</li><li>Финишеры: когда в бою, который решает исход матча (дуэль или командная схватка), убит последний враг, тот, кто его добил, исполняет финишер — его видят все. Один приём выбирается случайно: либо он хватает врага, жёстко раскручивает и запускает в космос (там враг орёт на всю галактику и улетает к планете), либо отрубает ему голову мечом (мультяшно и без крови, зато со звуком). Потом показываются итоги.</li><li>Кнопки PVP-боя настраиваются в меню: Настройки → «Настроить кнопки PVP-боя». Двигай кнопки, меняй размер, жми ⇄, чтобы отзеркалить раскладку для левши.</li><li>Управление на ПК в PVP-бое: удар — левая кнопка мыши, парирование — правая, рывок — Q, слэш — R, пельмень — E, прыжок — пробел.</li><li>Парирование: правая кнопка мыши на ПК или кнопка «ПАРИР» на телефоне. 0.4 секунды ты держишь меч: если в это время враг ударит тебя мечом, урона не будет, а он оглушится на 0.75 секунды. Перезарядка 5 секунд. Работает только против удара мечом спереди, слэш и волну не останавливает.</li><li>Боты: после ввода особого кода в комнате с кодом у хоста появляются кнопки «🤖 + Бот» и «🤖 − Бот» (до 6 бойцов всего). Боты двигаются, бьют, лечатся, делают рывок и жмут «СИЛЬНЕЕ». Команду бота можно менять, нажав на цвет. В бою с ботами награды нет.</li><li>Прыжок можно сделать два раза подряд (второй раз в воздухе), бегаешь быстрее, а арена большая, камера следит за тобой. Союзники полупрозрачные, над ними цветная полоска команды. Если бойцов за краем экрана много, по бокам видны стрелки.</li><li>Матч до двух побед в раундах, максимум 5 раундов, и в бое 1 на 1, и в командных боях. В бое 1 на 1 раунд длится до 60 секунд, потом выигрывает тот, у кого больше здоровья. В командных боях (2 на 2 и больше) раунд выигрывает команда, как только в команде соперника не осталось бойцов: победа засчитывается сразу, даже если выжил один боец. Раунд длится 2 минуты (3 на 3 — 2,5 минуты), потом выигрывает команда с большим суммарным здоровьем.</li><li>Финальный командный раунд: если после двух раундов счёт 1 : 1, третий раунд особенный. Он длится 135 секунд (3 на 3 — 165 секунд). В начале на экране бьёт красная надпись «ФИНАЛЬНЫЙ БОЙ», в тот же миг включается своя музыка, экран медленно краснеет (до конца раунда он остаётся слегка красным), а у всех бойцов загораются красные глаза. С самого начала у всех здоровье и скорость (бег и рывок) удвоены, как в финальной дуэли. Когда в каждой команде остаётся по одному бойцу, оба вспыхивают красной аурой, а их мечи начинают светиться красным. Баланс: если в команде осталось меньше бойцов, чем у соперников, её бойцы вспыхивают красным, а здоровье и урон растут: один против двоих — ×1,55, один против троих — ×1,75, один против четверых — ×1,95, один против пятерых — ×2,15, двое против троих — ×1,25, двое против четверых — ×1,45. С каждым убийством бонус уменьшается, а в дуэли 1 на 1 пропадает.</li><li>Когда остаётся по одному бойцу с каждой стороны (в бое 1 на 1 это решающий раунд), включается финальная музыка и начинается финальная дуэль: оба вспыхивают жёлтым, глаза загораются, аура уходит, а глаза продолжают светиться до конца боя. В финальной дуэли у двух оставшихся бойцов здоровье и скорость (бег и рывок) удвоены, по краям экрана появляется чёрная виньетка, а на саму дуэль даётся 100 секунд.</li><li>В конце боя показывается подиум: места считаются по очкам (урон + лечение × 0,7 + секунды в бою × 1,2 + нокауты × 20, победившей команде +50), а в таблице видно урон, лечение, сколько ты выжил и нокауты каждого.</li><li>За победу в матче +50 монет. Награду получает каждый игрок победившей команды. Её не дают, если бой короче 15 секунд или ты нанёс меньше 7 ударов (в командных боях меньше 4). В сутки засчитывается не больше 10 наград, и не больше 3 против одного и того же соперника.</li><li>За первую победу есть достижение «Голодные Игры».</li></ul></div></details>
+<details class="jrn"><summary>PVP на мечах</summary><div class="jbd"><ul><li>Хост жмёт «PVP», когда в комнате минимум 2 игрока. Игроки делятся на синих и красных: цвет команды виден в списке, хост может перекинуть игрока в другую команду, нажав на цвет. Можно играть 1 на 1, 2 на 2, 3 на 3 или неровно, например 3 на 2.</li><li>У каждого 100 здоровья, удар мечом отнимает 15, а с шансом 8% удар становится критическим и отнимает 30 (на месте удара вспыхивает надпись «CRITICAL HIT!!!»). В бою есть 3 пельменя: съесть (E) значит вернуть 20 здоровья.</li><li>Защита от комбо: если по тебе попали, ты на время неуязвим для всех, а каждый следующий удар подряд слабее. После третьего удара подряд ты получаешь долгий щит и отлетаешь, чтобы успеть сбежать.</li><li>Столкновение мечей: если ты ударил бойца, который тоже замахнулся на тебя (или ударил), мечи сталкиваются с искрой. 2 секунды вы оба жмёте кнопку «СИЛЬНЕЕ» (или F): шкала показывает ваши цвета, у кого за это время больше нажатий, тот побеждает. Проигравшего отбрасывает на несколько метров, над его головой крутятся звёздочки, и 1,3 секунды он оглушён. Если нажатий поровну, обоих слегка разбрасывает. Пока идёт столкновение, до вас никто не может дотянуться. Столкновение случается, только если удары совпали по времени (у соперника меч уже в ударе), и не чаще, чем раз в 5 секунд у каждого бойца; иначе удар просто попадает.</li><li>Рывок: кнопка «РЫВОК» (на ПК — Q) за 0,35 с бросает бойца на 170 пикселей (~3 метра) в ту сторону, куда ты идёшь, или куда смотришь. Нельзя во время удара, еды, оглушения и столкновения; откат 1,2 с. Другим бойцам виден шлейф.</li><li>Слэш: кнопка «СЛЭШ» (на ПК — R) пускает мечом волну вперёд на 10 метров, она бьёт первого врага на пути на 12 урона. Перезарядка 6 с, пока волна летит, кнопка превращается в «ВЕРНУТЬ». Если нажать её ещё раз, волна вернётся к тебе: ты поймаешь её мечом и вонзишь в пол, ударной волной всех рядом отбросит (врагам ещё 10 урона, а тем, кто прыгнул, не достанет), потом ты сразу вытаскиваешь меч. Если во время этого тебя ударят, до удара о пол дело не дойдёт. Волну видят все бойцы. Боты тоже пускают слэш. Звон столкновения мечей — звук парирования Хаги Ваги.</li><li>Финишеры: когда в бою, который решает исход матча (дуэль или командная схватка), убит последний враг, тот, кто его добил, исполняет финишер — его видят все. Один из четырёх приёмов выбирается случайно: враг запускается в космос (там он орёт на всю галактику и улетает к планете); ему отрубается голова мечом; «Шашлычок» — враг насаживается на меч и съедается; «Козырь в рукаве» — враг толкает и замахивается мечом, но из рукава выпадает пистолет, и один меткий выстрел в голову решает дело. Всё мультяшно и без крови, зато со звуками. Потом показываются итоги.</li><li>Кнопки PVP-боя настраиваются в меню: Настройки → «Настроить кнопки PVP-боя». Двигай кнопки, меняй размер, жми ⇄, чтобы отзеркалить раскладку для левши.</li><li>Управление на ПК в PVP-бое: удар — левая кнопка мыши, парирование — правая, рывок — Q, слэш — R, пельмень — E, прыжок — пробел.</li><li>Парирование: правая кнопка мыши на ПК или кнопка «ПАРИР» на телефоне. 0.4 секунды ты держишь меч: если в это время враг ударит тебя мечом, урона не будет, а он оглушится на 0.75 секунды. Перезарядка 5 секунд. Работает только против удара мечом спереди, слэш и волну не останавливает.</li><li>Боты: после ввода особого кода в комнате с кодом у хоста появляются кнопки «🤖 + Бот» и «🤖 − Бот» (до 6 бойцов всего). Боты двигаются, бьют, лечатся, делают рывок и жмут «СИЛЬНЕЕ». Команду бота можно менять, нажав на цвет. В бою с ботами награды нет.</li><li>Прыжок можно сделать два раза подряд (второй раз в воздухе), бегаешь быстрее, а арена большая, камера следит за тобой. Союзники полупрозрачные, над ними цветная полоска команды. Если бойцов за краем экрана много, по бокам видны стрелки.</li><li>Матч до двух побед в раундах, максимум 5 раундов, и в бое 1 на 1, и в командных боях. В бое 1 на 1 раунд длится до 60 секунд, потом выигрывает тот, у кого больше здоровья. В командных боях (2 на 2 и больше) раунд выигрывает команда, как только в команде соперника не осталось бойцов: победа засчитывается сразу, даже если выжил один боец. Раунд длится 2 минуты (3 на 3 — 2,5 минуты), потом выигрывает команда с большим суммарным здоровьем.</li><li>Финальный командный раунд: если после двух раундов счёт 1 : 1, третий раунд особенный. Он длится 135 секунд (3 на 3 — 165 секунд). В начале на экране бьёт красная надпись «ФИНАЛЬНЫЙ БОЙ», в тот же миг включается своя музыка, экран медленно краснеет (до конца раунда он остаётся слегка красным), а у всех бойцов загораются красные глаза. С самого начала у всех здоровье и скорость (бег и рывок) удвоены, как в финальной дуэли. Когда в каждой команде остаётся по одному бойцу, оба вспыхивают красной аурой, а их мечи начинают светиться красным. Баланс: если в команде осталось меньше бойцов, чем у соперников, её бойцы вспыхивают красным, а здоровье и урон растут: один против двоих — ×1,55, один против троих — ×1,75, один против четверых — ×1,95, один против пятерых — ×2,15, двое против троих — ×1,25, двое против четверых — ×1,45. С каждым убийством бонус уменьшается, а в дуэли 1 на 1 пропадает.</li><li>Когда остаётся по одному бойцу с каждой стороны (в бое 1 на 1 это решающий раунд), включается финальная музыка и начинается финальная дуэль: оба вспыхивают жёлтым, глаза загораются, аура уходит, а глаза продолжают светиться до конца боя. В финальной дуэли у двух оставшихся бойцов здоровье и скорость (бег и рывок) удвоены, по краям экрана появляется чёрная виньетка, а на саму дуэль даётся 100 секунд.</li><li>В конце боя показывается подиум: места считаются по очкам (урон + лечение × 0,7 + секунды в бою × 1,2 + нокауты × 20, победившей команде +50), а в таблице видно урон, лечение, сколько ты выжил и нокауты каждого.</li><li>За победу в матче +50 монет. Награду получает каждый игрок победившей команды. Её не дают, если бой короче 15 секунд или ты нанёс меньше 7 ударов (в командных боях меньше 4). В сутки засчитывается не больше 10 наград, и не больше 3 против одного и того же соперника.</li><li>За первую победу есть достижение «Голодные Игры».</li></ul></div></details>
 <details class="jrn"><summary>Достижения, галерея, коды</summary><div class="jbd"><ul><li>Достижения выдают за подвиги. Часть из них скрыта: пока не получишь, их не видно.</li><li>Галерея это старые фото друзей из 2021 года. Нажми на фото, чтобы открыть его на весь экран.</li><li>Коды вводятся в Магазине на вкладке «Коды». Где их взять? Говорят, торговец Шлёпа в том же магазине знает кое-что. Загляни на вкладку «Торговец».</li></ul></div></details>
 </div><button class="b s" data-go="main">Назад</button></div>
 <div class="card" id="s-quests" hidden><h2>Задания дня</h2><p id="dqp"></p><div class="grid" id="dql"></div><p>Каждый день даётся 3 задания из 30: лёгкое, среднее и сложное. Награда приходит сразу, как только задание выполнено.</p><button class="b s" data-go="main">Назад</button></div>
@@ -1128,7 +1128,7 @@ function pvNew(){const sl=pvSlots(),P=[],V={me:net.slot,sl,P,n:[0,0],solo:0,r:1,
  for(const s of sl){const p=net.pl[s],F=pvFi(s,p.tm===1?1:0);F.nick=p.nick;F.ch=p.ch;F.sk=p.sk;F.isb=p.bot?1:0;F.bot=p.bot&&net.host?1:0;P[s]=F;V.n[F.tm]++}
  V.solo=V.n[0]===1&&V.n[1]===1?1:0;V.lim=pvLim(V);
  pvSpawn(V);V.cam=pvCamT(V);return V}
-function pvClClear(V){V.cls={};V.zs=[];V.fin=null;delete box.dataset.pvfin;V.tp=V.tps=0;for(const s of V.sl){const F=V.P[s];F.cl=0;F.kb=null;F.sr=0;F.zq=0;F.zn=0;F.fz=null;F.fzr=0}$('clb').hidden=true}
+function pvClClear(V){V.cls={};V.zs=[];V.fin=null;delete box.dataset.pvfin;V.tp=V.tps=0;for(const s of V.sl){const F=V.P[s];F.cl=0;F.kb=null;F.sr=0;F.zq=0;F.zn=0;F.fz=null;F.fzr=0;F.nosw=0}$('clb').hidden=true}
 function pvRound(r){const V=pv;pvClClear(V);V.r=r;V.fr=!V.solo&&V.w[0]>=PV_NEED-1&&V.w[1]>=PV_NEED-1?1:0;V.rd=0;V.lk=[null,null];V.bk=[1,1];V.ban=null;V.lt=-1;V.lim=pvLim(V);V.mk=V.fr?'frmus':'pvmus';V.ph='ready';V.t=0;V.ft=0;V.ko=[];V.koT=-1;V.nx=-1;V.res=-2;V.timeout=0;V.fx.length=0;V.cin=-1;V.fd=null;V.fdDone=0;V.nt=0;V.st=0;
  for(const s of V.sl){const F=V.P[s];Object.assign(F,{hp:PV_HP*(V.fr?PV_FHP:1),mh:PV_HP*(V.fr?PV_FHP:1),bf:0,pe:PV_PEL,sw:0,hs:[],ea:0,st:0,inv:0,co:0,jn:0,dn:0,fa:0,fo:0,cn:0,ct:0,vx:0,vy:0,g:1,y:PV_FY,ty:PV_FY,dsh:0,dcd:0,pr:0,prc:0,ds:0,dz:0,cc:0,lc:0,lz:0,zh:0,zq:0,zn:0,gone:F.gone})}
  for(const s of V.sl)if(V.P[s].gone){V.P[s].hp=0;V.P[s].dn=1;V.ko.push(s)}
@@ -1297,7 +1297,7 @@ function pvBalEnd(V){if(!V)return;V.bk=[1,1];V.ban=null;const m=PV_HP*(V.fr?PV_F
 /* ===== ФИНИШЕРЫ: после победы в финальной дуэли победитель добивает соперника.
    1 — схватить и запустить в космос, 2 — отрубить голову мечом (мультяшно, без крови).
    Хост выбирает приём и рассылает pvfin; все клиенты крутят одну и ту же сценку по времени, потом хост объявляет итоги ===== */
-const PV_FD=[0,6.8,4.2],PV_FG=[0,56,84],PV_FWT=[.7,1.05,1.35,1.6,1.82,2.02,2.2],PV_SP0=.65,PV_SP1=2.5,PV_SPN=6;
+const PV_FD=[0,6.8,4.2,6.4,5.4],PV_FG=[0,56,84,74,90],PV_FC=[0,56,-34,38,70],PV_FZ=[0,.22,.15,.2,.18],PV_BT=[2.25,2.8,3.35,3.9,4.45],PV_BI=[[.48,-.2,.2],[.5,.2,.22],[.28,0,.3],[-.02,-.15,.34],[-.28,.1,.46]],PV_SK=1.6,PV_GL=23,PV_GY=-11,PV_FN=['','ПОЛЁТ В КОСМОС','ГОЛОВА ДОЛОЙ','ШАШЛЫЧОК','КОЗЫРЬ В РУКАВЕ'],PV_FWT=[.7,1.05,1.35,1.6,1.82,2.02,2.2],PV_SP0=.65,PV_SP1=2.5,PV_SPN=6;
 /* голова: многоугольник среза в долях картинки, центр головы, радиус для отскоков */
 const PV_HD={
  floppa:{p:[[-.1,-.1],[.62,-.1],[.62,.14],[.47,.5],[.33,.8],[-.1,.8]],c:[.26,.34],n:[.47,.47],r:.3},
@@ -1318,21 +1318,21 @@ function pvFinTry(V,mw){
   if(lk&&lk.s===l&&ok(lk.by,1))w=lk.by;
   else{const xl=V.P[l].x;let bd=1e9;for(const x of V.sl)if(ok(x,1)){const d=Math.abs(V.P[x].x-xl);if(d<bd){bd=d;w=x}}}
   if(w==null)return 0}
- const m={t:'pvfin',k:Math.random()<.5?1:2,w,l,a:[pvR(V.P[w].x,10),pvR(V.P[l].x,10)]};
+ const m={t:'pvfin',k:1+Math.max(0,Math.min(3,Math.ceil(Math.random()*4)-1)),w,l,a:[pvR(V.P[w].x,10),pvR(V.P[l].x,10)]};
  pvBc(m);pvFinStart(V,m,mw);return 1}
 function pvFinStart(V,m,mw){if(!V||V.fin||V.ph!=='fight'||V.cin>=0||!m)return;
- const k=m.k===2?2:m.k===1?1:0,w=m.w,l=m.l,A=Number.isInteger(w)?V.P[w]:null,B=Number.isInteger(l)?V.P[l]:null,a=m.a;
+ const k=Number.isInteger(m.k)&&m.k>=1&&m.k<=4?m.k:0,w=m.w,l=m.l,A=Number.isInteger(w)?V.P[w]:null,B=Number.isInteger(l)?V.P[l]:null,a=m.a;
  if(!k||!A||!B||w===l||A.tm===B.tm||!V.sl.includes(w)||!V.sl.includes(l)||(V.fd&&(!V.fd.includes(w)||!V.fd.includes(l)))||!Array.isArray(a)||!Number.isFinite(a[0])||!Number.isFinite(a[1]))return;
  const xw=num(a[0],PV_X0,PV_X1),x0=num(a[1],PV_X0,PV_X1),xl=Math.max(PV_X0+100,Math.min(PV_X1-100,x0)),sg=xw<x0?-1:1;
  pvClClear(V);box.dataset.pvfin='1';
- V.fin={k,w,l,t:0,dur:PV_FD[k],xw,xl,sg,x1:xl+sg*PV_FG[k],cx:k===2?xl-sg*34:xl+sg*PV_FG[1],mw:mw===0||mw===1?mw:-1,ev:{},pt:[],hd:null,sent:0,gh:0};
+ V.fin={k,w,l,t:0,dur:PV_FD[k],xw,xl,sg,x1:xl+sg*PV_FG[k],cx:xl+sg*PV_FC[k],mw:mw===0||mw===1?mw:-1,ev:{},pt:[],hd:null,sent:0,gh:0,sw:[],ww:0};
  V.ph='fin';V.t=0;V.koT=-1;V.nx=-1;V.timeout=1;
  B.hp=0;B.dn=1;B.f=sg;A.f=-sg;
  for(const F of[A,B]){F.sw=0;F.zn=0;F.ea=0;F.st=0;F.dsh=0;F.pr=0;F.dz=0;F.vx=F.vy=0;F.kb=null;F.cl=0;F.hs=[]}
  A.x=A.tx=xw;B.x=B.tx=xl;A.y=A.ty=B.y=B.ty=PV_FY;
  keys.l=keys.r=keys.j=keys.c=0;jb=0;V.sh=Math.max(V.sh,.3);snd('equip')}
 /* где стоит и как держит меч победитель в момент t (общая раскладка для всех клиентов) */
-function pvFinPoseW(f){const t=f.t,sg=f.sg,k=f.k,u=pvFE(t/.45);let x=pvFL(f.xw,f.x1,u),y=PV_FY,rot=0,ang=null;
+function pvFinPoseW(f,tt){const t=tt==null?f.t:tt,sg=f.sg,k=f.k,u=pvFE(t/.45);let x=pvFL(f.xw,f.x1,u),y=PV_FY,rot=0,ang=null,ns=0;
  const run=t<.45;if(run)rot=-sg*.22*Math.sin(Math.PI*t/.45);
  if(k===1){
   if(t>=.45&&t<PV_SP0)rot=sg*.14*pvFS((t-.45)/(PV_SP0-.45));
@@ -1340,34 +1340,100 @@ function pvFinPoseW(f){const t=f.t,sg=f.sg,k=f.k,u=pvFE(t/.45);let x=pvFL(f.xw,f
   else if(t>=PV_SP1&&t<PV_SP1+.25)rot=pvFL(sg*.3,-sg*.38,pvFS((t-PV_SP1)/.25));
   else if(t>=PV_SP1+.25&&t<PV_SP1+.8)rot=pvFL(-sg*.38,0,pvFS((t-PV_SP1-.25)/.55));
   if(t>=PV_SP1+.7)ang=-1.9}
- else{
+ else if(k===2){
   if(t>=.45&&t<1.15){ang=pvFL(-1,-1.95,pvFS((t-.45)/.35))+(t>.8?Math.sin(t*50)*.03:0);rot=sg*.07*pvFS((t-.45)/.5)}
   else if(t>=1.15&&t<1.29){const q=(t-1.15)/.14;ang=pvFL(-1.95,1.25,pvFE(q));rot=-sg*.22*pvFS(q);x=f.x1-sg*10*pvFS(q)}
   else if(t>=1.29&&t<1.7){ang=1.25;rot=-sg*.22;x=f.x1-sg*10}
   else if(t>=1.7&&t<2.2){const q=pvFS((t-1.7)/.5);ang=pvFL(1.25,-1,q);rot=pvFL(-sg*.22,0,q);x=pvFL(f.x1-sg*10,f.x1,q)}
   if(t>=2.6)ang=-1.9}
- {const tb=k===1?3.4:2.6;if(t>=tb&&t<f.dur-.3)y=PV_FY-Math.abs(Math.sin((t-tb)*6))*14}
- return{x,y,rot,ang,run}}
+ else if(k===3){/* шашлычок: замах, укол, подъём на мече, пять укусов, победный прыжок */
+  if(t>=.45)ns=1;
+  if(t>=.45&&t<.8){const q=pvFS((t-.45)/.35);ang=pvFL(-1,-1.25,q);rot=sg*.14*q;x=f.x1+sg*8*q}
+  else if(t>=.8&&t<.9){const q=pvFE((t-.8)/.1);ang=pvFL(-1.25,0,q);rot=pvFL(sg*.14,-sg*.2,q);x=pvFL(f.x1+sg*8,f.x1-sg*16,q)}
+  else if(t>=.9&&t<1.15){ang=0;rot=-sg*.2+Math.sin(t*60)*.012;x=f.x1-sg*16}
+  else if(t>=1.15&&t<1.9){const q=pvFS((t-1.15)/.75);ang=pvFL(0,-.8,q);rot=pvFL(-sg*.2,sg*.06,q);x=pvFL(f.x1-sg*16,f.x1-sg*4,q)}
+  else if(t>=1.9&&t<4.8){ang=-.8+Math.sin(t*5)*.03;x=f.x1-sg*4;rot=sg*.06;if(t>=2.1){rot+=Math.sin(t*22)*.035;y=PV_FY-Math.abs(Math.sin((t-2.1)*5.71))*4}}
+  else if(t>=4.8){ang=-1.9;x=f.x1-sg*4*Math.max(0,1-(t-4.8)/.3)}}
+ else{/* козырь в рукаве: толчок, меч вылетает, враг замахивается, из рукава падает пистолет, выстрел */
+  if(t>=.6)ns=1;
+  if(t>=.6&&t<1){const q=pvFE((t-.6)/.4);x=f.x1+sg*46*q;rot=sg*.55*pvFE(Math.min(1,(t-.6)/.2))}
+  else if(t>=1&&t<1.6){const w=Math.sin((t-1)*9);x=f.x1+sg*(46+4*w);rot=sg*(.55+.07*w)}
+  else if(t>=1.6&&t<1.95){const q=pvFS((t-1.6)/.35);x=pvFL(f.x1+sg*46,f.x1+sg*38,q);rot=pvFL(sg*.55,0,q)}
+  else if(t>=1.95){x=f.x1+sg*38+(t>=2.5?sg*6*Math.exp(-(t-2.5)*8):0)}}
+ {const tb=k===1?3.4:k===3?4.9:k===4?3.9:2.6;if(t>=tb&&t<f.dur-.3)y=PV_FY-Math.abs(Math.sin((t-tb)*6))*14}
+ return{x,y,rot,ang,run,ns}}
+/* v82: рука победителя (где держит меч/пистолет), голова врага, пистолет, меч-шампур */
+function pvFinHand(f,hw,ww,tt){const pw=pvFinPoseW(f,tt),fw=-f.sg;return{x:pw.x+fw*ww*.3,y:pw.y-hw*.42,a:pw.ang==null?-1:pw.ang,fw}}
+const pvFinSkL=t=>38-5*pvFS((t-1.15)/.75);
+/* меч-шампур: part 0 — целиком, 1 — часть от рукояти до тела (поверх врага), 2 — острие за телом (под врагом): враг «нанизан» */
+function pvFinSkew(f,hw,part){const t=f.t,hd=pvFinHand(f,hw,f.ww||hw),sc=pvFL(1,PV_SK,pvFS((t-.45)/.35));
+ if(!part||t<.85||t>=4.75){pvSwordRaw(hd.x,hd.y,hd.fw,hd.a,sc);return}
+ const L=pvFinSkL(t),dx=hd.fw*Math.cos(hd.a),dy=Math.sin(hd.a),cx=hd.x+dx*L,cy=hd.y+dy*L,px=-dy*400,py=dx*400,sx=dx*800*(part===2?1:-1),sy=dy*800*(part===2?1:-1);
+ ctx.save();ctx.beginPath();ctx.moveTo(cx-px,cy-py);ctx.lineTo(cx+px,cy+py);ctx.lineTo(cx+px+sx,cy+py+sy);ctx.lineTo(cx-px+sx,cy-py+sy);ctx.closePath();ctx.clip();
+ pvSwordRaw(hd.x,hd.y,hd.fw,hd.a,sc);ctx.restore()}
+function pvFinHead(f,P,h,w,d){const dx=-f.sg*(-w/2+d.c[0]*w),dy=-h+4+d.c[1]*h,c=Math.cos(P.rot),s=Math.sin(P.rot);return{x:P.x+dx*c-dy*s,y:PV_FY+dx*s+dy*c}}
+function pvFinVHand(f,P,h,w){const dx=f.sg*w*.3,dy=-h*.42,c=Math.cos(P.rot),s=Math.sin(P.rot);return{x:P.x+dx*c-dy*s,y:PV_FY+dx*s+dy*c}}
+function pvFinGun(f,hw,ww,hl,wl,d,tt){const t=tt==null?f.t:tt,hd=pvFinHand(f,hw,ww,t),fw=hd.fw,tg=pvFinHead(f,pvFinPoseL(f,hl,hw,Math.min(t,2.45)),hl,wl,d),sc=1.2,
+  mz=(a,gx,gy)=>({x:gx+fw*(Math.cos(a)*PV_GL-Math.sin(a)*PV_GY)*sc,y:gy+(Math.sin(a)*PV_GL+Math.cos(a)*PV_GY)*sc});
+ const dxl=Math.abs(tg.x-hd.x),dyl=tg.y-hd.y,dd=Math.max(1,Math.hypot(dxl,dyl)),aim=Math.atan2(dyl,dxl)-Math.asin(Math.max(-.95,Math.min(.95,PV_GY*sc/dd)));/* ствол лежит выше руки на PV_GY*sc: прямая ствола должна проходить через голову */
+ let a=-1.2,oy=0;
+ if(t<1.65){const q=Math.max(0,(t-1.35)/.3);oy=-70*(1-q*q);a=-1.2-6.2832*q}
+ else if(t<1.95)a=pvFL(-1.2,aim,pvFS((t-1.65)/.3));
+ else if(t<2.5)a=aim+Math.sin(t*40)*.012;
+ else if(t<3.5)a=aim-.55*Math.exp(-(t-2.5)*9);
+ else if(t<3.9)a=aim-12.566*pvFS((t-3.5)/.4);
+ else a=pvFL(aim,-1.3,pvFS((t-3.9)/.3));
+ const gx=hd.x,gy=hd.y+oy,m=mz(a,gx,gy);
+ return{x:gx,y:gy,a,fw,sc,mx:m.x,my:m.y,tx:tg.x,ty:tg.y,vis:t>=1.35&&t<f.dur}}
+/* меч любого размера в любой точке: fw — куда смотрит (±1), a — угол как у pvSword */
+function pvSwordRaw(x,y,fw,a,sc){ctx.save();ctx.translate(x,y);ctx.scale(fw*sc,sc);ctx.rotate(a);
+ if(SWD.naturalWidth){ctx.rotate(SWG.r);ctx.drawImage(SWD,-SWG.gx*SWG.s,-SWG.gy*SWG.s,SWG.w*SWG.s,SWG.h*SWG.s)}
+ else{ctx.fillStyle='#6a4a2a';ctx.fillRect(-6,-2.5,14,5);ctx.fillStyle='#e0b33a';ctx.fillRect(8,-7,4,14);ctx.fillStyle='#dfe7f2';ctx.beginPath();ctx.moveTo(12,-3.2);ctx.lineTo(54,-1.5);ctx.lineTo(60,0);ctx.lineTo(54,1.5);ctx.lineTo(12,3.2);ctx.closePath();ctx.fill()}
+ ctx.restore()}
+const pvGunImg=F=>{try{const k=SK[F.sk];return k&&gunSkin(k)==='gold'?gunG:gun}catch(e){return gun}};
+function pvGunDraw(x,y,fw,a,sc,im){ctx.save();ctx.translate(x,y);ctx.scale(fw*sc,sc);ctx.rotate(a);
+ if(im&&im.naturalWidth){const gw=32,gh=gw*im.naturalHeight/im.naturalWidth;ctx.scale(-1,1);ctx.drawImage(im,-gw*.77,-gh*.64,gw,gh);ctx.restore();return}
+ ctx.fillStyle='#5a3a1e';ctx.beginPath();ctx.moveTo(-3,-2);ctx.lineTo(4,-2);ctx.lineTo(2,10);ctx.lineTo(-5,9);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#2b2f3a';ctx.fillRect(-4,-8,29,7);ctx.fillStyle='#5a6376';ctx.fillRect(-4,-8,29,2);ctx.fillStyle='#14161c';ctx.fillRect(22,-6.5,3,4);
+ ctx.strokeStyle='#14161c';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(3,-1,3,0,3.1416);ctx.stroke();ctx.restore()}
+/* картинка с откусанными кусками (вырезаем круги на запасном холсте) */
+const pvBiC={};
+function pvBitten(im,w,h,bi){try{const S=2,cw=Math.max(8,Math.ceil(w*S)),ch=Math.max(8,Math.ceil(h*S));let c=pvBiC.c;if(!c){c=pvBiC.c=document.createElement('canvas');pvBiC.x=c.getContext('2d')}
+ if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}const x=pvBiC.x;x.globalCompositeOperation='source-over';x.clearRect(0,0,cw,ch);x.drawImage(im,0,0,cw,ch);x.globalCompositeOperation='destination-out';
+ for(let i=0;i<PV_BI.length;i++){const q=Math.max(0,Math.min(1,bi-i));if(!(q>0))break;const b=PV_BI[i];x.beginPath();x.arc(cw/2-b[0]*w*S,ch/2+b[1]*h*S,b[2]*w*S*pvFS(q),0,7);x.fill()}
+ return c}catch(e){return im}}
 /* проигравший: m 'c' — крутится вокруг центра картинки (в руках / в полёте), m 'f' — стоит на земле и падает */
 /* орбита раскрученного врага вокруг победителя: радиус растёт, скорость нарастает (PV_SPN оборотов) */
 function pvFinOrb(f,h,hw,t){const u=Math.max(0,Math.min(1,(t-PV_SP0)/(PV_SP1-PV_SP0))),Th=PV_SPN*6.2832*(.1*u+.9*u*u),sg=f.sg,th=(sg>0?Math.PI:0)+sg*Th,rx=56+44*pvFS(Math.min(1,u*2.5)),ry=rx*.55,cy=PV_FY-hw*.72;
  return{x:f.x1+rx*Math.cos(th),y:Math.min(PV_FY-h*.35,cy+ry*Math.sin(th)),rot:sg*Th,u}}
 function pvFinPoseL(f,h,hw,tt){const t=tt==null?f.t:tt,sg=f.sg,k=f.k;
- const P={m:'f',x:f.xl,y:PV_FY,rot:Math.sin(t*9)*.08,k:0,al:1,hide:0,cut:0,sp:0};
+ const P={m:'f',x:f.xl,y:PV_FY,rot:Math.sin(t*9)*.08,k:0,al:1,hide:0,cut:0,sp:0,bi:0,swa:null,xe:0};
  if(k===1){
   if(t>=.45){P.m='c';
    if(t<PV_SP0){const q=pvFS((t-.45)/(PV_SP0-.45)),o=pvFinOrb(f,h,hw,PV_SP0);P.x=pvFL(f.xl,o.x,q);P.y=pvFL(PV_FY-h*.5,o.y,q);P.rot=pvFL(0,o.rot,q)}
    else if(t<PV_SP1){const o=pvFinOrb(f,h,hw,t);P.x=o.x;P.y=o.y;P.rot=o.rot+Math.sin(t*40)*.05;P.sp=o.u}
    else{const o=pvFinOrb(f,h,hw,PV_SP1),u=t-PV_SP1;P.x=o.x-sg*620*u;P.y=o.y-1500*u-1400*u*u;P.rot=o.rot+sg*u*30}
    if(t>=PV_SP1+.4)P.hide=1}}
- else{
+ else if(k===2){
   if(t>=1.2){P.cut=1;P.rot=t<1.9?Math.sin(t*28)*.05*Math.exp(-(t-1.2)*3.5):0;P.k=t<1.9?0:pvFS((t-1.9)/.6);if(t>3.4)P.al=Math.max(0,1-(t-3.4)/.6)}
   else if(t<.5)P.rot=Math.sin(t*9)*.08;else P.rot=Math.sin(t*14)*.04}
+ else if(k===3){/* нанизан на меч победителя, потом съеден по кускам */
+  if(t>=.85){const hd=pvFinHand(f,hw,f.ww||hw,t),L=pvFinSkL(t),q=pvFS((t-.85)/.12),tx=hd.x+hd.fw*Math.cos(hd.a)*L,ty=hd.y+Math.sin(hd.a)*L+h*.1;
+   P.m='c';P.x=pvFL(f.xl,tx,q)+(t<1.15?Math.sin(t*70)*2:0);P.y=pvFL(PV_FY-h*.5,ty,q);P.rot=hd.fw*hd.a*.5+Math.sin(t*3)*.05;
+   for(let i=0;i<PV_BT.length;i++)P.bi+=Math.max(0,Math.min(1,(t-PV_BT[i])/.14));
+   if(t>=4.75)P.hide=1}}
+ else{/* козырь в рукаве: сначала враг толкает и замахивается, потом ловит пулю в голову */
+  const lung=t<.5?0:t<.62?pvFE((t-.5)/.12)*34:t<.95?pvFL(34,14,pvFS((t-.62)/.33)):t<1.55?pvFL(14,30,pvFS((t-.95)/.6)):30;P.x=f.xl+f.sg*lung;
+  P.swa=t<.5?-1:t<.62?pvFL(-1,-.15,(t-.5)/.12):t<.95?pvFL(-.15,-1.95,pvFS((t-.62)/.33)):t<2.5?-1.95+Math.sin(t*38)*.04:null;
+  if(t<.5)P.rot=Math.sin(t*9)*.08;
+  else if(t<2.5)P.rot=f.sg*(t<.62?.1:.2)+(t>1.9?Math.sin(t*30)*.02:0);
+  else{const q=t-2.5;P.xe=1;P.rot=-f.sg*.35*Math.exp(-q*5)+f.sg*.2*Math.exp(-q*30);P.k=pvFS((t-2.6)/.75);if(t>4.2)P.al=Math.max(0,1-(t-4.2)/.6)}}
  return P}
-const pvFinZoom=V=>V.fin?1+(V.fin.k===2?.15:.22)*pvFS(V.fin.t/.7):1;
+const pvFinZoom=V=>V.fin?1+(PV_FZ[V.fin.k]||.2)*pvFS(V.fin.t/.7):1;
 function pvFinEv(f,n,t0){if(f.t>=t0&&!f.ev[n]){f.ev[n]=1;return 1}return 0}
 function pvFinStep(V,dt){const f=V.fin;if(!f)return;f.t+=dt;const t=f.t,sg=f.sg,A=V.P[f.w],B=V.P[f.l];if(!A||!B)return;
- const pw=pvFinPoseW(f),hw=pvHh(A);
+ const hw=pvHh(A),imA=IM[A.sk]||IM.classic;f.ww=imA&&imA.naturalWidth?hw*imA.naturalWidth/imA.naturalHeight:hw;
+ const pw=pvFinPoseW(f);A.nosw=pw.ns?1:0;
  A.x=A.tx=pw.x;A.y=A.ty=pw.y;A.f=-sg;A.g=pw.y>=PV_FY?1:0;A.vx=pw.run?(f.x1>=f.xw?1:-1)*PV_SPD*1.3:0;A.vy=0;A.fz=pw.ang;A.fzr=pw.rot;A.sw=0;
  B.x=B.tx=f.xl;B.y=B.ty=PV_FY;B.f=sg;B.vx=B.vy=0;B.hp=0;
  if(t<.45){f.gh-=dt;if(f.gh<=0){f.gh=.045;V.fx.push({k:'ghost',x:A.x,y:A.y,t:0,l:.24,f:A.f,sk:A.sk,ch:A.ch})}}
@@ -1378,7 +1444,7 @@ function pvFinStep(V,dt){const f=V.fin;if(!f)return;f.t+=dt;const t=f.t,sg=f.sg,
   if(pvFinEv(f,'throw',PV_SP1)){V.sh=Math.max(V.sh,.6);V.fx.push({k:'ring',x:f.x1,y:PV_FY-hw-20,t:0,l:.35});pvWhoosh(1);pvSfx('hit',1)}
   if(pvFinEv(f,'scream',2.8)&&SB.fscream)snd('fscream',1);
   if(pvFinEv(f,'ping',6.1))snd('equip',1)}
- else{
+ else if(f.k===2){
   if(pvFinEv(f,'lift',.5))pvWhoosh(.35);
   if(pvFinEv(f,'slash',1.15))pvWhoosh(1);
   if(pvFinEv(f,'cut',1.2)){const im=IM[B.sk]||IM.classic,h=pvHh(B),w=im&&im.naturalWidth?h*im.naturalWidth/im.naturalHeight:h,d=pvHD(B),R=d.r*h;
@@ -1391,6 +1457,37 @@ function pvFinStep(V,dt){const f=V.fin;if(!f)return;f.t+=dt;const t=f.t,sg=f.sg,
     if(q.x<PV_X0){q.x=PV_X0;q.vx=Math.abs(q.vx)*.5}if(q.x>PV_X1){q.x=PV_X1;q.vx=-Math.abs(q.vx)*.5}
     if(q.y>PV_FY-q.R){q.y=PV_FY-q.R;if(q.vy>90){q.vy=-q.vy*.42;q.vx*=.7;q.w*=.6;q.n++;V.fx.push({k:'ring',x:q.x,y:PV_FY,t:0,l:.25});snd('click',.5)}else{q.vy=0;q.vx*=.88;q.w*=.85;if(Math.abs(q.vx)<5)q.rest=1}}}}
   if(pvFinEv(f,'win',2.6))snd('equip',1)}
+ else if(f.k===3){
+  const hd=pvFinHand(f,hw,f.ww,t),ml=pw.x+hd.fw*f.ww*.42,mh=PV_FY-hw*.55,BN=['НЯМ!','ЧАВК!','НЯМ-НЯМ!','ХРУМ!','НЯМ!!'];
+  if(pvFinEv(f,'wind',.45))pvWhoosh(.4);
+  if(pvFinEv(f,'stab',.85)){V.fx.push({k:'ring',x:hd.x+hd.fw*Math.cos(hd.a)*38,y:hd.y+Math.sin(hd.a)*38,t:0,l:.35});V.sh=Math.max(V.sh,.55);pvWhoosh(.9);pvSfx('hit',1);pvSfx('swing',.6)}
+  if(pvFinEv(f,'lift',1.15))pvWhoosh(.5);
+  for(let i=0;i<PV_BT.length;i++)if(pvFinEv(f,'b'+i,PV_BT[i])){snd('eat',.95,1.1+.04*i);V.sh=Math.max(V.sh,.15);
+   V.fx.push({k:'pop',x:ml+hd.fw*34,y:PV_FY-hw-58,t:0,l:.8,s:BN[i],c:'#ffd23f'});
+   for(let j=0;j<4;j++)f.pt.push({k:'s',x:ml,y:mh,vx:hd.fw*(30+j*34),vy:-120-j*40,t:0,l:.7,r:3+j%2});
+   for(let j=0;j<3;j++)f.pt.push({k:'p',x:ml+hd.fw*j*8,y:mh-j*4,vx:hd.fw*(20+j*14),vy:-24-j*8,t:0,l:.5,r:5+j*2})}
+  if(pvFinEv(f,'gulp',4.75)){snd('click',.9);V.fx.push({k:'pop',x:ml+hd.fw*34,y:PV_FY-hw-58,t:0,l:.8,s:'ГЛОТ!',c:'#fff'})}
+  if(pvFinEv(f,'yum',5)){V.fx.push({k:'pop',x:pw.x+hd.fw*30,y:PV_FY-hw-64,t:0,l:1.1,s:'ВКУСНО!',c:'#7dff8a'});V.fx.push({k:'ring',x:pw.x,y:PV_FY-hw*.6,t:0,l:.4});for(let i=0;i<8;i++){const an=-Math.PI/2+(i-3.5)*.45;f.pt.push({k:'s',x:pw.x,y:PV_FY-hw*.8,vx:Math.cos(an)*(80+i%3*30),vy:Math.sin(an)*(120+i%2*60),t:0,l:.9,r:4+i%3})}}
+  if(pvFinEv(f,'ping',5.2))snd('equip',1)}
+ else{
+  const hl=pvHh(B),imB=IM[B.sk]||IM.classic,wl=imB&&imB.naturalWidth?hl*imB.naturalWidth/imB.naturalHeight:hl,d=pvHD(B);
+  if(pvFinEv(f,'lunge',.5))pvWhoosh(.5);
+  if(pvFinEv(f,'push',.62)){const hd=pvFinHand(f,hw,f.ww,t);V.fx.push({k:'ring',x:(A.x+B.x)/2,y:PV_FY-hw*.55,t:0,l:.3});V.sh=Math.max(V.sh,.5);pvSfx('hit',.9);
+   f.sw.push({x:hd.x,y:hd.y,vx:sg*190,vy:-600,r:hd.fw>0?hd.a:Math.PI-hd.a,w:sg*12,sc:1,n:0})}
+  if(pvFinEv(f,'raise',.95))pvWhoosh(.6);
+  if(pvFinEv(f,'drop',1.35))snd('click',.6);
+  if(pvFinEv(f,'catch',1.65)){const G=pvFinGun(f,hw,f.ww,hl,wl,d,1.66);snd('click',1);V.fx.push({k:'ring',x:G.x,y:G.y,t:0,l:.25})}
+  if(pvFinEv(f,'cock',1.95))snd('click',.8,1.4);
+  if(pvFinEv(f,'shot',2.5)){const G=pvFinGun(f,hw,f.ww,hl,wl,d,2.49),P=pvFinPoseL(f,hl,hw,2.49),vh=pvFinVHand(f,P,hl,wl);
+   {const gs=pvGunImg(A)===gunG?'gshot':'shot';if(SB[gs])snd(gs,gs==='shot'?1.25:1);else dkSfx('gun',1)}
+   V.sh=Math.max(V.sh,.9);V.fx.push({k:'ring',x:G.tx,y:G.ty,t:0,l:.35});V.fx.push({k:'pop',x:G.tx,y:G.ty-26,t:0,l:.9,s:'БАХ!',c:'#ffd23f'});
+   for(let i=0;i<8;i++){const an=-Math.PI/2+(i-3.5)*.5;f.pt.push({k:'s',x:G.tx,y:G.ty,vx:Math.cos(an)*(90+i%3*40)-sg*40,vy:Math.sin(an)*(150+i%2*70),t:0,l:.9,r:4+i%3})}
+   for(let i=0;i<5;i++)f.pt.push({k:'p',x:G.mx+G.fw*i*5,y:G.my-i*3,vx:G.fw*(24+i*10),vy:-20-i*9,t:0,l:.9,r:2+i*.8});
+   f.sw.push({x:vh.x,y:vh.y,vx:-sg*110,vy:-420,r:sg>0?-1.95:Math.PI+1.95,w:-sg*9,sc:1.3,n:0})}
+  if(pvFinEv(f,'blow',3.4))V.fx.push({k:'pop',x:A.x,y:PV_FY-hw-26,t:0,l:1,s:'ФЬЮ~',c:'#cfe8ff'});
+  if(pvFinEv(f,'ping',3.9))snd('equip',1)}
+ for(const q of f.sw){let r=dt;while(r>1e-6){const s=Math.min(r,1/120);r-=s;q.vy+=1500*s;q.x+=q.vx*s;q.y+=q.vy*s;q.r+=q.w*s;
+   if(q.y>PV_FY-4){q.y=PV_FY-4;if(q.vy>120){q.vy=-q.vy*.38;q.vx*=.6;q.w*=.5;q.n++;if(q.n===1)snd('click',.6)}else{q.vy=0;q.vx*=.85;q.w*=.8}}}}
  for(const p of f.pt){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.k==='s')p.vy+=700*dt}
  f.pt=f.pt.filter(p=>p.t<p.l);
  if(f.mw>=0&&!f.sent&&t>=f.dur+.15&&net&&net.host){f.sent=1;pvHostEnd(f.mw)}}
@@ -1682,7 +1779,7 @@ function pvFighter0(V,F){
  else if(F.bf>0&&!ko&&V.lt<.9)pvTint(im,F.sk,w,h,1-V.lt/.9,1);
  if(!ko)pvEyes(F,w,h,pvEyeLv(V,F),V.fr);
  ctx.restore();
- if(!ko){ctx.globalAlpha=al;pvSword(F,h,w,A.by,pvSwLv(V,F));if(F.pr>0)pvParryDraw(F,h,al);
+ if(!ko){ctx.globalAlpha=al;if(!F.nosw)pvSword(F,h,w,A.by,pvSwLv(V,F));if(F.pr>0)pvParryDraw(F,h,al);
   if(F.ea>0&&pelOf(F.sk).naturalWidth){const pi=pelOf(F.sk),pw=18,ph=pw*pi.naturalHeight/pi.naturalWidth;ctx.drawImage(pi,F.x+F.f*16-pw/2,F.y-h*.66+Math.sin(T*30)*2,pw,ph)}
   if(dz){const o=F.sr;F.sr=1;pvStars(F,al,F.y+A.by-h-2);F.sr=o}else if(F.sr>0)pvStars(F,al,F.y+A.by-h-2);
   const bw=44,f=Math.max(0,F.hp/F.mh),by=F.y+A.by-h-12,tc=PV_TC[F.tm];
@@ -1698,13 +1795,16 @@ function pvFinL(V,F){const f=V.fin,im=IM[F.sk]||IM.classic;if(!im||!im.naturalWi
  const h=pvHh(F),w=h*im.naturalWidth/im.naturalHeight,hw=pvHh(V.P[f.w]),P=pvFinPoseL(f,h,hw);if(P.hide)return;
  const d=pvHD(F);
  if(P.sp>.25){for(let j=3;j>=1;j--){const Q=pvFinPoseL(f,h,hw,f.t-j*.022);ctx.save();ctx.globalAlpha=P.al*.2*(4-j)/3;ctx.translate(Q.x,Q.y);ctx.rotate(Q.rot);ctx.scale(-F.f,1);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}}
+ if(f.k===3&&f.t>=.85)pvFinSkew(f,hw,2);
  ctx.save();ctx.globalAlpha=P.al;ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.ellipse(P.x,PV_FY+3,Math.max(8,24-(PV_FY-P.y)*.05),6,0,0,7);ctx.fill();
  ctx.save();ctx.translate(P.x,P.y);
- if(P.m==='c'){ctx.rotate(P.rot);ctx.scale(-F.f,1);ctx.drawImage(im,-w/2,-h/2,w,h)}
+ if(P.m==='c'){ctx.rotate(P.rot);ctx.scale(-F.f,1);ctx.drawImage(P.bi>0?pvBitten(im,w,h,P.bi):im,-w/2,-h/2,w,h)}
  else{ctx.translate(0,-w*.46*P.k);ctx.rotate(-F.f*1.4*P.k+P.rot);ctx.scale(-F.f,1);
   if(P.cut){ctx.save();pvHeadClip(d,w,h,1);ctx.drawImage(im,-w/2,-h+4,w,h);ctx.restore()}
   else ctx.drawImage(im,-w/2,-h+4,w,h);
-  if(!P.cut&&P.k===0)pvStars({x:0,sr:1},P.al,-h-2*0)}
+  if(P.xe){for(const e of pvEye(F.sk,F.ch)){const x=-w/2+e[0]*w,y=-h+4+e[1]*h,r=Math.max(2.4,w*.04);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r*1.5,0,7);ctx.fill();
+   ctx.strokeStyle='#1a0f2e';ctx.lineWidth=2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-r,y-r);ctx.lineTo(x+r,y+r);ctx.moveTo(x+r,y-r);ctx.lineTo(x-r,y+r);ctx.stroke()}}
+  if(!P.cut&&P.k===0&&!P.xe)pvStars({x:0,sr:1},P.al,-h-2*0)}
  ctx.restore();
  if(P.cut&&f.hd){const q=f.hd,cx=-w/2+d.c[0]*w,cy=-h+4+d.c[1]*h;
   ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.r);ctx.scale(-F.f,1);ctx.translate(-cx,-cy);
@@ -1720,6 +1820,17 @@ function pvFinDraw(V){const f=V.fin;if(!f)return;const A=V.P[f.w];
   ctx.save();ctx.translate(A.x+A.f*h*.3,A.y-h*.42);ctx.scale(A.f,1);ctx.globalAlpha=a;ctx.lineCap='round';
   ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.beginPath();ctx.arc(0,0,64,-1.95,Math.max(-1.95,Math.min(1.3,an)),false);ctx.stroke();
   ctx.strokeStyle='#bfefff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,74,-1.9,Math.max(-1.9,Math.min(1.3,an-.1)),false);ctx.stroke();ctx.restore()}
+ if(f.k===3&&A&&f.t>=.45)pvFinSkew(f,pvHh(A),1)
+ if(f.k===4&&A){const B=V.P[f.l],t=f.t,hw=pvHh(A),hl=pvHh(B),imB=IM[B.sk]||IM.classic,wl=imB&&imB.naturalWidth?hl*imB.naturalWidth/imB.naturalHeight:hl,d=pvHD(B),P=pvFinPoseL(f,hl,hw),G=pvFinGun(f,hw,f.ww||hw,hl,wl,d);
+  if(P.swa!=null){const vh=pvFinVHand(f,P,hl,wl);pvSwordRaw(vh.x,vh.y,f.sg,P.swa,1.3)}
+  if(G.vis){
+   if(t>=1.95&&t<2.5){const a=Math.min(1,(t-1.95)/.3)*(.75+.25*Math.sin(t*30));ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='#ff4a3a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(G.tx,G.ty,10,0,7);ctx.moveTo(G.tx-16,G.ty);ctx.lineTo(G.tx-5,G.ty);ctx.moveTo(G.tx+5,G.ty);ctx.lineTo(G.tx+16,G.ty);ctx.moveTo(G.tx,G.ty-16);ctx.lineTo(G.tx,G.ty-5);ctx.moveTo(G.tx,G.ty+5);ctx.lineTo(G.tx,G.ty+16);ctx.stroke();ctx.restore()}
+   pvGunDraw(G.x,G.y,G.fw,G.a,G.sc,pvGunImg(A));
+   if(t>=2.5&&t<2.62){const q=(t-2.5)/.12,ax=G.tx,ay=G.ty;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-q;
+    ctx.strokeStyle='#fff6c0';ctx.lineWidth=3-q*2;ctx.beginPath();ctx.moveTo(G.mx,G.my);ctx.lineTo(ax,ay);ctx.stroke();
+    const g=ctx.createRadialGradient(G.mx,G.my,0,G.mx,G.my,26+q*10);g.addColorStop(0,'rgba(255,255,230,1)');g.addColorStop(.4,'rgba(255,200,60,.8)');g.addColorStop(1,'rgba(255,120,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(G.mx,G.my,26+q*10,0,7);ctx.fill();
+    ctx.fillStyle='#fff3a0';pvStarP(G.mx,G.my,20-q*8,G.a*G.fw);ctx.fill();ctx.restore()}}}
+ for(const q of f.sw)pvSwordRaw(q.x,q.y,1,q.r,q.sc);
  for(const p of f.pt){const a=Math.max(0,1-p.t/p.l);ctx.save();ctx.globalAlpha=a;
   if(p.k==='s'){ctx.fillStyle='#ffd23f';ctx.strokeStyle='#8a5a00';ctx.lineWidth=1.2;pvStarP(p.x,p.y,p.r,p.t*6);ctx.fill();ctx.stroke()}
   else{ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(p.x,p.y,p.r*(1+p.t*2.2),0,7);ctx.fill()}
@@ -1741,9 +1852,9 @@ function pvFinOver(V){const f=V.fin;if(!f)return;const t=f.t,k=f.k,L=V.P[f.l];
      pvTxt('А-А-А-А-А-А!',H*.8+Math.sin(t*60)*2,24+Math.sin(t*18)*3,'#ffe66b',sa*ta)}
     if(t>=6.0&&t<6.5){const q=(t-6.0)/.5;ctx.globalAlpha=sa*(1-q);ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='#fff6b0';pvStarP(x,y,10+q*34,q*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<8;i++){const an=i*.785+.3;ctx.moveTo(x+Math.cos(an)*8,y+Math.sin(an)*8);ctx.lineTo(x+Math.cos(an)*(14+q*40),y+Math.sin(an)*(14+q*40))}ctx.stroke();ctx.restore()}}
    ctx.restore()}}
- {const fa=k===2?(t>=1.2&&t<1.4?.8*(1-(t-1.2)/.2):0):(t>=PV_SP1&&t<PV_SP1+.25?.6*(1-(t-PV_SP1)/.25):0);if(fa>0){ctx.globalAlpha=fa;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}}
+ {const fa=k===2?(t>=1.2&&t<1.4?.8*(1-(t-1.2)/.2):0):k===4?(t>=2.5&&t<2.62?.6*(1-(t-2.5)/.12):0):k===3?0:(t>=PV_SP1&&t<PV_SP1+.25?.6*(1-(t-PV_SP1)/.25):0);if(fa>0){ctx.globalAlpha=fa;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}}
  {const ba=Math.min(1,t/.35)*(t>f.dur-.35?Math.max(0,(f.dur-t)/.35):1),bar=ba*30;ctx.fillStyle='#000';ctx.fillRect(0,0,W,bar);ctx.fillRect(0,H-bar,W,bar)}
- {const a=Math.min(1,t/.3)*(t>f.dur-.5?Math.max(0,(f.dur-t)/.5):1);pvTxt('ФИНИШЕР!',150,24+(1-Math.min(1,t/.4))*12,'#ffd23f',a);pvTxt(k===1?'ПОЛЁТ В КОСМОС':'ГОЛОВА ДОЛОЙ',176,11,'#fff',a)}}
+ {const a=Math.min(1,t/.3)*(t>f.dur-.5?Math.max(0,(f.dur-t)/.5):1);pvTxt('ФИНИШЕР!',150,24+(1-Math.min(1,t/.4))*12,'#ffd23f',a);pvTxt(PV_FN[k]||'',176,11,'#fff',a)}}
 function pvTxt(s,y,sz,col,a){ctx.globalAlpha=a==null?1:a;ctx.font='800 '+sz+'px Unbounded,sans-serif';ctx.textAlign='center';ctx.lineWidth=Math.max(3,sz/5);ctx.strokeStyle='#1a0f2e';ctx.fillStyle=col||'#fff';ctx.strokeText(s,W/2,y);ctx.fillText(s,W/2,y);ctx.globalAlpha=1}
 function pvTx(s,x,y,sz,col,al){ctx.font='800 '+sz+'px Unbounded,sans-serif';ctx.textAlign=al||'left';ctx.lineWidth=Math.max(2.5,sz/4);ctx.strokeStyle='rgba(0,0,0,.7)';ctx.fillStyle=col||'#fff';ctx.strokeText(s,x,y);ctx.fillText(s,x,y)}
 function pvPels(x,n,right,sk,y){const pi=pelOf(sk),pw=13;for(let i=0;i<PV_PEL;i++){const px=right?x-(i+1)*(pw+3)+3:x+i*(pw+3);ctx.globalAlpha=i<n?1:.22;
