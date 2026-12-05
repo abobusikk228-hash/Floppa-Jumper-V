@@ -302,6 +302,7 @@ input:focus{outline:3px solid var(--pb)}
 #inb .row{display:flex;gap:8px;margin-top:8px}#inb .b{margin:0;padding:9px 6px;font-size:12px}#inb .b.s{flex:none;width:48px}
 #ol{top:82px}#vb{top:166px}#vs{top:212px}
 #hud{z-index:3}#mod{z-index:4}
+#opn .pl.off{opacity:.78}#opn .hvt{display:block;font-style:normal;font-size:11px;font-weight:800;color:#8a4fd0;margin-top:2px}#opn .pl .pi[data-ac]{cursor:pointer}#opn .pfh{display:flex;gap:12px;align-items:center;margin:4px 0;text-align:left}.pfs{font-size:12px;font-weight:800;color:#7a6a9a}.pfs.on{color:#1d9a3a}.pfid{margin:4px 0;font-size:12px}.pfl{margin:4px 0;line-height:1.55;text-align:left}.pfc{display:inline-block;background:#e4dafb;border-radius:10px;padding:2px 8px;margin:2px 3px 2px 0;font-size:12px;font-weight:700}#opn .pfa{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#opn .pfa .b{flex:1 1 40%;margin:0}#opn .pfa .b.bnb{flex:1 1 100%}
 #opn .pl{flex-wrap:wrap}#opn .pl .b.bnb{flex:1 1 100%;margin-top:2px;padding:6px;font-size:10px;background:#8b1d2c;color:#fff;box-shadow:0 3px 0 #4d0f19}#opn .pl .ps.bnd{flex:1 1 100%;text-align:center;color:#ff7b8c;font-weight:800}
 @media(prefers-reduced-motion:reduce){#inb{animation:none!important}}
 </style>
@@ -338,7 +339,7 @@ input:focus{outline:3px solid var(--pb)}
 <div class="card" id="s-oc" hidden><h2>Свой персонаж (OC)</h2><p>Хочешь своего героя в игре? Скачай картинку любого персонажа, нарисуй своего OC (можно по ней как по образцу) и пришли мне в Telegram. Возможно, я приму его и добавлю в одном из обновлений!</p><div class="grid" id="ocg"></div><p id="ocm" class="gl"></p><a class="b" id="oct" href="https://t.me/Abobus228228" target="_blank" rel="noopener">✉ Отправить своего OC автору</a><button class="b s" data-go="shop">Назад в магазин</button></div>
 <div class="card" id="s-gallery" hidden><h2>Галерея · 2021</h2><div class="grid" id="gg"></div><button class="b s" data-go="main">Назад</button></div>
 <div class="card" id="s-ach" hidden><h2>Достижения</h2><p id="acp"></p><div id="acl"></div><button class="b s" data-go="main">Назад</button></div>
-<div class="card" id="s-settings" hidden><h2>Настройки</h2><button class="b s" id="sd"></button><button class="b s" id="mu"></button><button class="b s" id="xd"></button><button class="b s" id="tp"></button><button class="b s" id="fp"></button><button class="b s" id="gq"></button><p class="gl" id="fpn">Если игра лагает (например, при записи экрана), поставь лимит 30 FPS и графику пониже. Реальный FPS зависит от частоты экрана.</p><button class="b s" id="ce">Настроить кнопки</button><button class="b s" id="cep">Настроить кнопки PVP-боя</button><p class="gl" id="pck">На ПК в PVP-бое: удар — левая кнопка мыши, парирование — правая, рывок — Q, слэш — R, пельмень — E, прыжок — пробел.</p><button class="b s" id="cr">Сбросить управление</button><button class="b s" id="rs"></button><button class="b s" data-go="main">Назад</button></div>
+<div class="card" id="s-settings" hidden><h2>Настройки</h2><button class="b s" id="sd"></button><button class="b s" id="mu"></button><button class="b s" id="xd"></button><button class="b s" id="tp"></button><button class="b s" id="fp"></button><button class="b s" id="gq"></button><p class="gl" id="fpn">Если игра лагает (например, при записи экрана), поставь лимит 30 FPS и графику пониже. Реальный FPS зависит от частоты экрана.</p><button class="b s" id="ce">Настроить кнопки</button><button class="b s" id="cep">Настроить кнопки PVP-боя</button><p class="gl" id="pck">На ПК в PVP-бое: удар — левая кнопка мыши, парирование — правая, рывок — Q, слэш — R, пельмень — E, прыжок — пробел.</p><button class="b s" data-ac="prv">🔒 Приватность</button><button class="b s" id="cr">Сбросить управление</button><button class="b s" id="rs"></button><button class="b s" data-go="main">Назад</button></div>
 <div class="card" id="s-acc" hidden><h2>Аккаунт</h2><div class="tabs" id="act" hidden><button data-ac="tab" data-a="me">Профиль</button><button data-ac="tab" data-a="fr">Друзья<span id="acbd"></span></button></div><div id="acb"></div><p class="dvm" id="acm"></p><input type="file" id="acfile" accept="image/*" hidden><button class="b s" data-go="main" id="acx">Назад</button></div>
 <div class="card" id="s-online" hidden><h2>Онлайн</h2><p>Твой ID: <b id="oid"></b></p>
 <div id="o-nick"><p>Придумай ник, его увидят другие игроки</p><input id="nk" maxlength="12" placeholder="Ник" autocomplete="off"><button class="b" id="os">Сохранить</button></div>
@@ -2880,8 +2881,10 @@ addEventListener('input',e=>{if(e.target&&e.target.id==='mpr'){mpv=e.target.valu
 /* ===== v101: аккаунт, друзья и приглашения, титулы, «Другие игроки», призрак-наблюдатель (для разработчика) ===== */
 const TTL={dev:{n:'Разработчик',bg:'#ffd23f',ink:'#3a2800',d:'Включается сам, пока у тебя включён режим разработчика.'},win:{n:'Победитель Конкурса',bg:'#7dff8a',ink:'#0c3a14',d:'Его выдаёт разработчик за победу в конкурсе.'}};
 const SPF='shlepa-acc-',AVRE=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{20,12000}$/,AIDRE=/^[A-Z0-9]{6}$/;
-const SOC={p:null,busy:0,pres:{},pe:{},lr:0,dup:0,dl:[]},DIR={p:null,hb:0,m:{},cs:[],c:null,busy:0,ft:0,pt:0,lt:0,k:''},DIRID='shlepa-dir-0';
-let accT='me',accAv='',accPh='',accNk='',accM='',accFm='',accPw='',accEye=0,accEd=0,accDel='',inbK='',inbD=null,inbTm=0,opMode='',opM='';
+const SOC={p:null,busy:0,pres:{},pe:{},lr:0,dup:0,dl:[],ol:[]},DIR={p:null,hb:0,m:{},hm:{},cs:[],c:null,busy:0,ft:0,pt:0,lt:0,k:'',lp:0,pk:'',pc:null,pu:null},DIRID='shlepa-dir-0';
+/* настройки приватности: 1 = включено. Всё, что скрыто, вообще не уходит из игры, поэтому другие не могут это увидеть */
+const PRV=[['inv','Скрыть инвентарь','Персонажи, скины и эмоции не видны другим'],['st','Скрыть статистику','Рекорд, монеты, леденцы и достижения'],['on','Скрыть, что я в сети','Для всех, кроме друзей, ты всегда «не в сети»'],['rm','Скрыть мою комнату','Не показывать, в какой комнате ты играешь'],['fq','Не принимать запросы в друзья','Новые запросы будут отклоняться'],['iv','Не принимать приглашения','Друзья не смогут позвать тебя в комнату'],['lst','Скрыться из списка игроков','Тебя не увидит никто, кроме разработчика']],PRK=PRV.map(x=>x[0]),PV=k=>!!(S.pr&&S.pr[k]);
+let accT='me',accAv='',accPh='',accNk='',accM='',accFm='',accPw='',accEye=0,accEd=0,accDel='',inbK='',inbD=null,inbTm=0,opMode='',opM='',opBack='',opPf='';
 /* ---- сохранённые поля аккаунта: всё проверяется при загрузке ---- */
 (()=>{const idf=o=>o&&typeof o==='object'&&AIDRE.test(String(o.id))?{id:String(o.id),n:cleanNick(o.n)||'Игрок',c:CH[o.c]?o.c:'floppa'}:null;
  const a=S.acc,av=a&&typeof a.av==='string'?a.av:'';
@@ -2893,6 +2896,7 @@ let accT='me',accAv='',accPh='',accNk='',accM='',accFm='',accPw='',accEye=0,accE
  S.fp=(Array.isArray(S.fp)?S.fp:[]).filter((x,i,r)=>typeof x==='string'&&AIDRE.test(x)&&x!==S.id&&r.indexOf(x)===i).slice(0,30);
  S.tt=(Array.isArray(S.tt)?S.tt:[]).filter((x,i,r)=>x==='win'&&r.indexOf(x)===i);
  S.td=S.td===1?1:0;S.ti=typeof S.ti==='string'&&TTL[S.ti]?S.ti:'';S.as=S.as===1?1:0;
+ S.pr=PRK.reduce((o,k)=>{o[k]=S.pr&&S.pr[k]===1?1:0;return o},{});
  if(S.acc)S.nick=S.acc.n})();
 /* ---- пароль: соль + SHA-256 (без сервера это защита от случайного входа, а не от взлома) ---- */
 function sha256(s){const pr=[];for(let n=2;pr.length<64;n++)if(pr.every(q=>n%q))pr.push(n);const fr=x=>Math.floor((x%1)*4294967296),K=pr.map(q=>fr(Math.cbrt(q))),r=(x,n)=>x>>>n|x<<32-n;
@@ -2964,7 +2968,7 @@ function accMeHtml(){ttSync();const a=S.acc,sk=S.ti&&ttOwn(S.ti)?ttChip(S.ti):''
  +'<button class="b s" data-ac="out">'+(accDel==='out'?'Точно выйти? Нажми ещё раз':'Выйти из аккаунта')+'</button>'}
 function accFrHtml(){return '<p>Твой ID: <b>'+esc(accId())+'</b>. Друг добавит тебя по нему, или найдите друг друга в списке «Другие игроки» в комнате.</p><div id="acq"></div><div id="acfl"></div>'
  +'<div class="ci"><input id="acfi" maxlength="6" placeholder="ID друга" autocomplete="off"><button class="b" data-ac="fadd" aria-label="Отправить запрос">➤</button></div><p class="dvm" id="acfm"></p>'}
-const frSt=f=>{const p=SOC.pres[f.id];return !p?'проверяем…':p.on?'в сети'+(p.rm?' · в комнате '+p.rm:''):'не в сети'};
+const frSt=f=>{const p=SOC.pres[f.id],g=RG[f.id];return !p?'проверяем…':p.on?'в сети'+(p.rm?' · в комнате '+p.rm:''):'не в сети'+(g&&g.ls&&!g.hid?' · был(а) '+agoTxt(g.ls):'')};
 function accFrList(){const q=$('acq'),l=$('acfl');if(!q||!l||scr!=='acc'||accT!=='fr')return;
  q.innerHTML=S.fi.map(o=>'<div class="pl">'+avImg(chThumb(o.c),34)+'<div class="pi"><b>'+esc(o.n)+'</b><span>хочет дружить</span></div><button class="b" data-ac="fyes" data-a="'+o.id+'">Принять</button><button class="b s" data-ac="fno" data-a="'+o.id+'" aria-label="Отклонить">✕</button></div>').join('');
  l.innerHTML=S.fr.length?S.fr.map(f=>{const p=SOC.pres[f.id],on=p&&p.on;
@@ -3009,13 +3013,14 @@ function socAsk(fid,msg,cb,onOpen){cb=cb||(()=>{});if(!SOC.p||SOC.p.destroyed||S
 const socRoom=()=>net&&!net.spec&&net.code&&!net.pl.some(p=>p&&p.a)&&net.pl.filter(Boolean).length<6?String(net.code):'';
 function socConn(c){c.on('data',m=>socIn(c,m));c.on('error',()=>{})}
 function socIn(c,m){if(!m||typeof m!=='object'||typeof m.t!=='string'||!S.acc)return;const rep=r=>{try{if(c.open)c.send(r)}catch(e){}},id=String(m.id||'');
- if(m.t==='ping')rep({t:'pong',n:S.nick,ti:S.ti,c:S.ch,ap:S.acc.av==='p'?S.ap:'',rm:socRoom()});
+ if(m.t==='ping'){const fr=S.fr.some(f=>f.id===id);if(PV('on')&&!fr)return;rep({t:'pong',n:S.nick,ti:S.ti,c:S.ch,ap:S.acc.av==='p'?S.ap:'',rm:PV('rm')&&!fr?'':socRoom()})}
  else if(m.t==='freq'){if(!AIDRE.test(id)||id===S.id)return;const o={id,n:cleanNick(m.n)||'Игрок',c:CH[m.c]?m.c:'floppa'};
   if(S.fr.some(f=>f.id===id)||S.fp.includes(id)){friendAdd(o);accFrList();return rep({t:'fok',id:S.id,n:S.nick,c:S.ch})}
+  if(PV('fq'))return rep({t:'fno'});
   if(!S.fi.some(f=>f.id===id)){if(S.fi.length>=20)S.fi.shift();S.fi.push(o);save();accBadge();inbShow('req',o.n+' хочет дружить',id);accFrList()}
   rep({t:'fq'})}
  else if(m.t==='fok'){if(AIDRE.test(id)&&S.fp.includes(id)){friendAdd({id,n:m.n,c:m.c});accFrList()}rep({t:'ack'})}
- else if(m.t==='inv'){const code=fixCode(m.code);if(AIDRE.test(id)&&S.fr.some(f=>f.id===id)&&codeOk(code))inbShow('inv',(cleanNick(m.n)||'Друг')+' зовёт в комнату '+code,code);rep({t:'ack'})}
+ else if(m.t==='inv'){if(PV('iv'))return rep({t:'no'});const code=fixCode(m.code);if(AIDRE.test(id)&&S.fr.some(f=>f.id===id)&&codeOk(code))inbShow('inv',(cleanNick(m.n)||'Друг')+' зовёт в комнату '+code,code);rep({t:'ack'})}
  else if(m.t==='ban'){banApply(m.d,m.s);rep({t:'ack'})}
  else if(m.t==='ttl'){if(m.ti==='win'){if(m.on===0){S.tt=S.tt.filter(x=>x!=='win');if(S.ti==='win')S.ti=''}else if(!S.tt.includes('win')){S.tt.push('win');inbShow('info','Тебе выдан титул «'+TTL.win.n+'»! Надень его в Инвентаре, вкладка «Титулы»',null)}save();if(scr==='inv')inv()}rep({t:'ack'})}}
 function friendAdd(o){if(!o||!AIDRE.test(String(o.id))||o.id===S.id)return;const f={id:String(o.id),n:cleanNick(o.n)||'Игрок',c:CH[o.c]?o.c:'floppa'},i=S.fr.findIndex(x=>x.id===f.id);
@@ -3028,45 +3033,108 @@ function friendReq(id,cb){id=String(id||'').toUpperCase().replace(/[^A-Z0-9]/g,'
  cb('Отправляем запрос…');const mine={t:'freq',id:S.id,n:S.nick,c:S.ch};
  socAsk(id,mine,(r)=>{
   if(r&&r.t==='fok'){friendAdd({id,n:r.n,c:r.c});cb('Вы теперь друзья ✓')}
+  else if(r&&r.t==='fno'){S.fp=S.fp.filter(x=>x!==id);save();cb('Игрок не принимает запросы в друзья')}
   else if(r&&r.t==='fq'){if(!S.fp.includes(id)){S.fp.push(id);save()}cb('Запрос отправлен ✓ Ждём, когда игрок его примет')}
   else{if(!S.fp.includes(id)){S.fp.push(id);save()}cb('Игрока сейчас нет в сети. Запрос отправится сам, когда вы оба будете в игре')}})}
-function socPend(){for(const id of S.fp.slice())socAsk(id,{t:'freq',id:S.id,n:S.nick,c:S.ch},r=>{if(r&&r.t==='fok'){friendAdd({id,n:r.n,c:r.c});accFrList()}})}
+function socPend(){for(const id of S.fp.slice())socAsk(id,{t:'freq',id:S.id,n:S.nick,c:S.ch},r=>{if(r&&r.t==='fok'){friendAdd({id,n:r.n,c:r.c});accFrList()}else if(r&&r.t==='fno'){S.fp=S.fp.filter(x=>x!==id);save()}})}
 function friendsRefresh(){if(!S.acc||!SOC.p)return;const now=Date.now();if(now-SOC.lr<3000)return;SOC.lr=now;socPend();
- S.fr.slice(0,30).forEach((f,i)=>setTimeout(()=>{if(!S.acc)return;socAsk(f.id,{t:'ping'},r=>{
+ S.fr.slice(0,30).forEach((f,i)=>setTimeout(()=>{if(!S.acc)return;socAsk(f.id,{t:'ping',id:S.id},r=>{
   SOC.pres[f.id]=r&&r.t==='pong'?{on:1,ts:Date.now(),ti:TTL[r.ti]?r.ti:'',ap:AVRE.test(r.ap||'')?r.ap:'',rm:codeOk(fixCode(r.rm))?fixCode(r.rm):''}:{on:0,ts:Date.now()};accFrList();opnRender()})},i*150))}
+/* ---- реестр известных аккаунтов (в сети и не в сети), профили, приватность ---- */
+const RGMAX=150,PROF={};let RG={},rgTm=0;
+const numF=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v)||0)),pIds=(a,n,ok)=>(Array.isArray(a)?a:[]).filter((x,i,r)=>typeof x==='string'&&ok(x)&&r.indexOf(x)===i).slice(0,n);
+function pfClean(p){if(!p||typeof p!=='object'||Array.isArray(p))return null;const hs=p.hs===1?1:0,hi=p.hi===1?1:0,t=p.st&&typeof p.st==='object'?p.st:null,v=p.iv&&typeof p.iv==='object'?p.iv:null;
+ return{t:numF(p.t,4e12),hs,hi,st:hs||!t?null:{b:numF(t.b,1e9),c:numF(t.c,1e9),k:numF(t.k,1e9),a:numF(t.a,99)},iv:hi||!v?null:{ch:pIds(v.ch,12,x=>!!CH[x]),sk:pIds(v.sk,120,x=>SKINS.some(k=>k.id===x)),eo:pIds(v.eo,40,x=>EMO.some(e=>e.id===x))}}}
+function pfMe(){const P=S.pr||{};return{t:S.acc?S.acc.t:0,hs:P.st?1:0,hi:P.inv?1:0,st:P.st?null:{b:S.best,c:S.coins,k:S.can,a:(S.ach||[]).length},iv:P.inv?null:{ch:(S.chs||[]).slice(0,12),sk:(S.own||[]).slice(0,120),eo:(S.eo||[]).slice(0,40)}}}
+function rgClean(o){const e=o&&typeof o==='object'?dirClean(o):null;if(!e)return null;const r={id:e.id,n:e.n,c:e.c,ti:e.ti,av:e.av,ls:numF(o.ls,4e12)},pf=pfClean(o.pf);if(pf)r.pf=pf;if(o.hid===1||o.lst===1)r.hid=1;if(o.lst===1)r.lst=1;const rl=numF(o.rls,4e12);if(rl&&r.hid)r.rls=rl;return r}
+function rgSave(){clearTimeout(rgTm);rgTm=setTimeout(()=>{try{localStorage.setItem('floppa-reg',JSON.stringify(Object.values(RG).sort((a,b)=>b.ls-a.ls).slice(0,RGMAX)))}catch(e){}},1500)}
+function rgLoad(){RG={};try{const a=JSON.parse(localStorage.getItem('floppa-reg'));for(const o of(Array.isArray(a)?a:[]).slice(0,RGMAX)){const r=rgClean(o);if(r&&r.id!==S.id&&!banMatch(r.id,''))RG[r.id]=r}}catch(e){RG={}}}
+/* клиент запоминает последний список целиком: если он потом станет «хозяином» списка, имена не пропадут */
+function rgMerge(){if(DIR.p)return;const now=Date.now(),N={},keep=(q,ls)=>{const o=RG[q.id],r={id:q.id,n:q.n,c:q.c,ti:q.ti,av:q.av,ls};if(o&&o.pf)r.pf=o.pf;if(ls===0||q.hv)r.hid=1;if(q.hv===2)r.lst=1;N[q.id]=r};
+ for(const q of SOC.dl)keep(q,now);for(const q of SOC.ol)keep(q,q.ls);RG=N;rgSave()}
+const devOk=()=>S.dev===1&&!!banKey();
+const hvTag=q=>S.dev===1&&q&&q.hv?'<i class="hvt">🕶 '+(q.hv===2?'скрыт из списка':'скрывает, что в сети')+'</i>':'';
+function dirProf(id,dev){const r=RG[id],l=DIR.m[id],h=dev?DIR.hm[id]:null,live=l||h;if(!r&&!live)return null;if(r&&r.lst&&!dev&&!l)return null;const e=r||live;
+ return{id,n:e.n,c:e.c,ti:e.ti,av:e.av||'',rm:live?live.rm:'',on:live?1:0,ls:live?Date.now():(dev?(e.rls||e.ls||0):(e.hid?0:e.ls||0)),pf:r&&r.pf?r.pf:null,hv:dev?(e.lst||(h&&h.hv===2)?2:e.hid||h?1:0):0}}
+function profClean(o,id){if(!o||typeof o!=='object')return null;const e=dirClean(Object.assign({},o,{id:o.id||id}));if(!e)return null;return Object.assign(e,{on:o.on===1?1:0,ls:numF(o.ls,4e12),pf:pfClean(o.pf)})}
+function profAsk(id){delete PROF[id];if(id===S.id){PROF[id]={p:profClean({id,n:S.nick,c:S.ch,ti:S.ti&&ttOwn(S.ti)?S.ti:'',av:dirMe().av,on:1,ls:Date.now(),pf:pfMe()},id),at:Date.now()};return}
+ if(DIR.p){PROF[id]={p:profClean(dirProf(id,devOk()),id),at:Date.now()};return}
+ if(DIR.c&&DIR.c.open){try{DIR.c.send({t:'prof',id})}catch(e){}}
+ setTimeout(()=>{if(!PROF[id]){PROF[id]={p:null,at:Date.now()};opnRender()}},5000)}
+function profGot(m){const id=String(m&&m.id||'');if(!AIDRE.test(id))return;const p=profClean(m.p,id);PROF[id]={p,at:Date.now()};if(p&&p.pf&&RG[id])RG[id].pf=p.pf;opnRender()}
+const agoTxt=t=>{const s=Math.max(0,(Date.now()-t)/1000);if(s<120)return 'только что';if(s<3600)return Math.floor(s/60)+' мин назад';if(s<86400)return Math.floor(s/3600)+' ч назад';const d=Math.floor(s/86400);return d<30?d+' дн. назад':'давно'},
+ fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '),dayTxt=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()},
+ chips=a=>a.map(x=>'<span class="pfc">'+esc(x)+'</span>').join('');
+function profHtml(id){const E=PROF[id];if(!E)return '<p>Загружаем профиль…</p>';const p=E.p;
+ if(!p)return '<p>Профиль сейчас недоступен: игрока нет в списке или список игроков не отвечает.</p>';
+ const pf=p.pf,stt=p.on?'<span class="pfs on">● в сети'+(p.rm?' · в комнате '+p.rm:'')+'</span>':'<span class="pfs">○ не в сети'+(p.ls?' · был(а) '+agoTxt(p.ls):'')+'</span>';
+ let h='<div class="pfh">'+avImg(avSrc(p.av||'c:'+p.c,'',p.c),64)+'<div class="pi"><b>'+esc(p.n)+'</b>'+(p.ti?ttChip(p.ti):'')+'<br>'+stt+'</div></div><p class="pfid">ID: <b>'+p.id+'</b>'+(pf&&pf.t?' · аккаунт создан '+dayTxt(pf.t):'')+'</p>';
+ if(S.dev===1&&p.hv)h+='<p class="pfl">🕶 '+(p.hv===2?'Скрыт из списка игроков':'Скрывает, что он в сети')+'. Это видишь только ты, как разработчик.</p>';
+ if(!pf)return h+(p.hv===2?'<p>Игрок скрылся, подробностей нет.</p>':'<p>Подробности появятся, когда игрок снова зайдёт в игру.</p>');
+ h+='<p class="gl">Статистика</p>'+(pf.hs?'<p class="pfl">🔒 Игрок скрыл статистику</p>':pf.st?'<p class="pfl">🏆 Рекорд: <b>'+fmtN(pf.st.b)+' м</b><br>🪙 Монеты: <b>'+fmtN(pf.st.c)+'</b><br>🍬 Леденцы: <b>'+fmtN(pf.st.k)+'</b><br>🎖 Достижения: <b>'+pf.st.a+' из '+ACH.length+'</b></p>':'');
+ h+='<p class="gl">Инвентарь</p>';
+ if(pf.hi)h+='<p class="pfl">🔒 Игрок скрыл инвентарь</p>';
+ else if(pf.iv){const v=pf.iv,sk=SKINS.filter(k=>v.sk.includes(k.id)),em=EMO.filter(e=>v.eo.includes(e.id));
+  h+='<p class="pfl"><b>Персонажи ('+v.ch.length+' из '+Object.keys(CH).length+')</b><br>'+chips(v.ch.map(x=>CH[x].n))+'</p><p class="pfl"><b>Скины ('+sk.length+')</b><br>'+(sk.length?chips(sk.slice(0,14).map(k=>k.n))+(sk.length>14?' и ещё '+(sk.length-14):''):'пока нет')+'</p><p class="pfl"><b>Эмоции ('+em.length+' из '+EMO.length+')</b><br>'+(em.length?chips(em.slice(0,10).map(e=>e.n))+(em.length>10?' и ещё '+(em.length-10):''):'пока нет')+'</p>'}
+ return h}
+function pfOpen(id,from){if(!AIDRE.test(String(id)))return;opBack=from||'pl';opMode='pf';opPf=id;opM='';$('opn').hidden=false;profAsk(id);opnRender()}
+const frBtn=id=>!S.acc||!id||id===S.id?'':S.fr.some(f=>f.id===id)?'<span class="ps">друг ✓</span>':S.fp.includes(id)?'<span class="ps">запрос отправлен</span>':'<button class="b" data-ac="freq" data-a="'+id+'">В друзья</button>';
 /* ---- «Другие игроки»: общий список тех, у кого сейчас открыта игра. Один из игроков держит «справочную» (peer shlepa-dir-0), остальные в ней отмечаются; уйдёт хозяин, другой займёт его место ---- */
-const dirMe=()=>({id:S.id,n:S.nick,c:S.ch,ti:S.ti&&ttOwn(S.ti)?S.ti:'',rm:socRoom()}),
- dirClean=o=>{if(!o||typeof o!=='object'||!AIDRE.test(String(o.id)))return null;const rm=fixCode(o.rm);return{id:String(o.id),n:cleanNick(o.n)||'Игрок',c:CH[o.c]?o.c:'floppa',ti:TTL[o.ti]?o.ti:'',rm:codeOk(rm)?rm:''}},
- dirOut=()=>Object.values(DIR.m).sort((a,b)=>b.ts-a.ts).slice(0,60).map(o=>({id:o.id,n:o.n,c:o.c,ti:o.ti,rm:o.rm}));
-function dirGot(l){SOC.dl=(Array.isArray(l)?l:[]).slice(0,80).map(dirClean).filter(o=>o&&o.id!==S.id);DIR.lt=Date.now();opnRender()}
-function dirSend(c){try{if(c.open)c.send({t:'list',l:dirOut()})}catch(e){}}
-function dirPush(){if(DIR.pt)return;DIR.pt=setTimeout(()=>{DIR.pt=0;if(!DIR.p)return;const now=Date.now();for(const k of Object.keys(DIR.m))if(k!==S.id&&now-DIR.m[k].ts>75000)delete DIR.m[k];
- for(const c of DIR.cs)dirSend(c);dirGot(dirOut())},600)}
-function dirConn(c){banIp(c);DIR.cs.push(c);{const hi=()=>{try{if(BAN.d)c.send({t:'bl',d:BAN.d,s:BAN.s})}catch(e){}};if(c.open)hi();else c.on('open',hi)}
+const dirMe=()=>({id:S.id,n:S.nick,c:S.ch,ti:S.ti&&ttOwn(S.ti)?S.ti:'',av:S.acc&&S.acc.av!=='p'?S.acc.av:'c:'+S.ch,rm:PV('rm')||PV('lst')?'':socRoom()}),
+ dirClean=o=>{if(!o||typeof o!=='object'||!AIDRE.test(String(o.id)))return null;const rm=fixCode(o.rm),av=String(o.av||'');return{id:String(o.id),n:cleanNick(o.n)||'Игрок',c:CH[o.c]?o.c:'floppa',ti:TTL[o.ti]?o.ti:'',av:/^c:[a-z0-9]{1,12}$/.test(av)&&CH[av.slice(2)]?av:'',rm:codeOk(rm)?rm:'',hv:o.hv===1||o.hv===2?o.hv:0}},
+ dirOut=dev=>Object.values(DIR.m).concat(dev?Object.values(DIR.hm):[]).sort((a,b)=>b.ts-a.ts).slice(0,60).map(o=>{const e={id:o.id,n:o.n,c:o.c,ti:o.ti,av:o.av,rm:o.rm};if(dev&&o.hv)e.hv=o.hv;return e}),
+ dirOutR=dev=>Object.values(RG).filter(o=>!DIR.m[o.id]&&!(dev&&DIR.hm[o.id])&&(dev||!o.lst)&&!BAN.l.some(e=>e.id===o.id)).sort((a,b)=>(dev&&b.rls?b.rls:b.ls)-(dev&&a.rls?a.rls:a.ls)).slice(0,60).map(o=>{const e={id:o.id,n:o.n,c:o.c,ti:o.ti,av:o.av,ls:dev?(o.rls||o.ls):(o.hid?0:o.ls)};if(dev&&(o.hid||o.lst))e.hv=o.lst?2:1;return e});
+function dirGot(l,r){SOC.dl=(Array.isArray(l)?l:[]).slice(0,80).map(dirClean).filter(o=>o&&o.id!==S.id);
+ SOC.ol=(Array.isArray(r)?r:[]).slice(0,80).map(o=>{const e=dirClean(o);if(e)e.ls=numF(o&&o.ls,4e12);return e}).filter(o=>o&&o.id!==S.id&&!SOC.dl.some(q=>q.id===o.id));
+ rgMerge();DIR.lt=Date.now();opnRender()}
+function dirSend(c){try{if(c.open)c.send({t:'list',l:dirOut(!!c.dev),r:dirOutR(!!c.dev)})}catch(e){}}
+function dirPush(){if(DIR.pt)return;DIR.pt=setTimeout(()=>{DIR.pt=0;if(!DIR.p)return;const now=Date.now();DIR.lp=now;for(const k of Object.keys(DIR.m))if(k!==S.id&&now-DIR.m[k].ts>75000)delete DIR.m[k];for(const k of Object.keys(DIR.hm))if(k!==S.id&&now-DIR.hm[k].ts>75000)delete DIR.hm[k];
+ for(const c of DIR.cs)dirSend(c);{const dv=devOk();dirGot(dirOut(dv),dirOutR(dv))}},600)}
+function dirConn(c){banIp(c);DIR.cs.push(c);c.ch=Array.from({length:24},()=>'0123456789abcdef'[Math.random()*16|0]).join('');{const hi=()=>{try{c.send({t:'ch',n:c.ch});if(BAN.d)c.send({t:'bl',d:BAN.d,s:BAN.s})}catch(e){}};if(c.open)hi();else c.on('open',hi)}
  c.on('data',m=>{if(!m||typeof m!=='object')return;
   if(m.t==='bl'){banApply(m.d,m.s).then(ok=>{if(ok)for(const x of DIR.cs)try{if(x.open&&x!==c)x.send({t:'bl',d:BAN.d,s:BAN.s})}catch(e){}});return}
-  if(m.t==='reg'){const o=dirClean(m);if(!o)return;const be=banMatch(o.id,c.ipH||'');if(be){try{c.send({t:'banned'})}catch(e){}return}if(c.rid&&c.rid!==o.id&&!DIR.cs.some(x=>x!==c&&x.rid===c.rid))delete DIR.m[c.rid];
-   if(!DIR.m[o.id]&&Object.keys(DIR.m).length>=80)return;c.rid=o.id;o.ts=Date.now();DIR.m[o.id]=o;if(!DIR.cs.includes(c))DIR.cs.push(c);dirPush();banLater(c,o.id)}
+  if(m.t==='reg'){const o=dirClean(m);if(!o)return;const be=banMatch(o.id,c.ipH||'');if(be){try{c.send({t:'banned'})}catch(e){}return}
+   const hv=m.h===2?2:m.h===1?1:0,hid=hv?1:0,now=Date.now(),old=DIR.m[o.id],oh=DIR.hm[o.id],prev=RG[o.id];
+   if(c.rid!==o.id){c.sw=(c.sw||0)+1;if(c.sw>8)return}
+   if(c.rid&&c.rid!==o.id&&!DIR.cs.some(x=>x!==c&&x.rid===c.rid))delete DIR.m[c.rid];
+   if(!old&&!hid&&Object.keys(DIR.m).length>=80)return;
+   if(!oh&&hid&&Object.keys(DIR.hm).length>=80)return;
+   if(!prev&&Object.keys(RG).length>=RGMAX){const w=Object.values(RG).filter(q=>!DIR.m[q.id]).sort((x,y)=>x.ls-y.ls)[0];if(!w)return;delete RG[w.id]}
+   c.rid=o.id;const pf=hv===2?null:m.pf?pfClean(m.pf):null,r={id:o.id,n:o.n,c:o.c,ti:o.ti,av:o.av,ls:hid?(prev?prev.ls:0):now};
+   if(hid)r.rls=now;if(pf)r.pf=pf;else if(hv!==2&&prev&&prev.pf)r.pf=prev.pf;if(hid)r.hid=1;if(hv===2)r.lst=1;RG[o.id]=r;
+   let ch;if(hid){ch=!!old||!oh||oh.hv!==hv||!prev||prev.hid!==1;delete DIR.m[o.id];o.hv=hv;if(hv===2)o.rm='';o.ts=now;DIR.hm[o.id]=o}else{o.hv=0;delete DIR.hm[o.id];o.ts=now;o.k=JSON.stringify([o.n,o.c,o.ti,o.av,o.rm]);ch=!old||old.k!==o.k||!!oh||!!(prev&&prev.hid===1);DIR.m[o.id]=o}
+   if(!DIR.cs.includes(c))DIR.cs.push(c);rgSave();if(ch||now-DIR.lp>30000)dirPush();banLater(c,o.id)}
+  else if(m.t==='unreg'){const id=String(m.id||'');if(!AIDRE.test(id))return;if(c.rid!==id){c.sw=(c.sw||0)+1;if(c.sw>8)return;c.rid=id}delete DIR.m[id];delete DIR.hm[id];delete RG[id];rgSave();dirPush()}
+  else if(m.t==='dv'){if(c.ch&&!c.dev&&typeof m.s==='string'&&m.s.length<=200){const n=c.ch;banVerify('dv:'+n,m.s).then(ok=>{if(ok&&!c.dev&&c.ch===n){c.dev=1;c.ch='';dirSend(c)}})}}
+  else if(m.t==='prof'){const id=String(m.id||'');if(AIDRE.test(id))try{if(c.open)c.send({t:'prof',id,p:dirProf(id,!!c.dev)})}catch(e){}}
   else if(m.t==='get')dirSend(c)});
- c.on('close',()=>{DIR.cs=DIR.cs.filter(x=>x!==c);if(c.rid&&DIR.m[c.rid]&&!DIR.cs.some(x=>x.rid===c.rid)&&c.rid!==S.id){delete DIR.m[c.rid];dirPush()}});c.on('error',()=>{})}
+ c.on('close',()=>{DIR.cs=DIR.cs.filter(x=>x!==c);if(c.rid&&(DIR.m[c.rid]||DIR.hm[c.rid])&&!DIR.cs.some(x=>x.rid===c.rid)&&c.rid!==S.id){delete DIR.m[c.rid];delete DIR.hm[c.rid];if(RG[c.rid]&&!RG[c.rid].hid)RG[c.rid].ls=Date.now();rgSave();dirPush()}});c.on('error',()=>{})}
 function dirHost(){if(DIR.p||DIR.hb||banLocked())return;DIR.hb=1;
- mkPeer(DIRID,p=>{DIR.hb=0;DIR.p=p;DIR.m={};DIR.cs=[];p.on('connection',dirConn);p.onerr=()=>{};p.on('close',()=>{if(DIR.p===p){DIR.p=null;DIR.m={};DIR.cs=[]}});
+ mkPeer(DIRID,p=>{DIR.hb=0;DIR.p=p;DIR.m={};DIR.hm={};DIR.cs=[];p.on('connection',dirConn);p.onerr=()=>{};p.on('close',()=>{if(DIR.p===p){DIR.p=null;DIR.m={};DIR.hm={};DIR.cs=[]}});
   p.on('disconnected',()=>setTimeout(()=>{if(DIR.p===p&&!p.destroyed){try{p.reconnect()}catch(e){}}},2500));dirBeat()},e=>{DIR.hb=0;DIR.ft=Date.now()})}
+/* отметиться в списке; профиль (pf) отправляем при подключении и когда он изменился; «скрыться из списка» — снять запись */
+function dirReg(c){DIR.pu=null;const hv=PV('lst')?2:PV('on')?1:0,m=Object.assign({t:'reg',h:hv},dirMe());
+ if(hv<2){const f=pfMe(),k=JSON.stringify(f);if(DIR.pk!==k||DIR.pc!==c){m.pf=f;DIR.pk=k;DIR.pc=c}}else{DIR.pk='';DIR.pc=null}c.send(m)}
+/* разработчик доказывает, что он разработчик, подписью своего ключа: тогда хозяин списка показывает ему и скрытых игроков */
+async function devAnswer(c,n){if(S.dev!==1||typeof n!=='string'||!/^[0-9a-f]{16,64}$/.test(n)||typeof crypto==='undefined'||!crypto.subtle||!banKey())return;const t=await banSign('dv:'+n);if(t&&c.open)try{c.send({t:'dv',s:t})}catch(e){}}
 function dirStart(){if(DIR.busy||DIR.p||DIR.hb||(DIR.c&&DIR.c.open)||!S.acc||!SOC.p||SOC.p.destroyed||SOC.p.open===false||Date.now()-DIR.ft<4000)return;
  DIR.busy=1;let end=0,c,tm;const gone=()=>{if(end)return;end=1;clearTimeout(tm);DIR.busy=0;if(SOC.pe['0'])SOC.pe['0']=SOC.pe['0'].filter(f=>f!==gone)};
  const fail=()=>{if(end)return;gone();try{c&&c.close()}catch(e){}DIR.ft=Date.now();dirHost()};
  try{c=SOC.p.connect(DIRID,{reliable:true})}catch(e){DIR.busy=0;return}
  tm=setTimeout(fail,6000);(SOC.pe['0']=SOC.pe['0']||[]).push(fail);
- c.on('open',()=>{if(end){try{c.close()}catch(e){}return}gone();DIR.c=c;DIR.lt=Date.now();try{if(!banLocked())c.send(Object.assign({t:'reg'},dirMe()));if(BAN.d)c.send({t:'bl',d:BAN.d,s:BAN.s})}catch(e){}});
- c.on('data',m=>{if(!m||typeof m!=='object')return;if(m.t==='list')dirGot(m.l);else if(m.t==='bl')banApply(m.d,m.s)});
- c.on('close',()=>{if(DIR.c===c){DIR.c=null;SOC.dl=[];opnRender();setTimeout(dirStart,300+Math.random()*2200)}else fail()});c.on('error',()=>{})}
+ c.on('open',()=>{if(end){try{c.close()}catch(e){}return}gone();DIR.c=c;DIR.lt=Date.now();DIR.pk='';DIR.pc=null;try{if(!banLocked())dirReg(c);if(BAN.d)c.send({t:'bl',d:BAN.d,s:BAN.s})}catch(e){}});
+ c.on('data',m=>{if(!m||typeof m!=='object')return;if(m.t==='list')dirGot(m.l,m.r);else if(m.t==='prof')profGot(m);else if(m.t==='ch')devAnswer(c,m.n);else if(m.t==='bl')banApply(m.d,m.s)});
+ c.on('close',()=>{if(DIR.c===c){DIR.c=null;SOC.dl=[];SOC.ol=[];opnRender();setTimeout(dirStart,300+Math.random()*2200)}else fail()});c.on('error',()=>{})}
 function dirBeat(){if(!S.acc||!SOC.p||SOC.p.destroyed)return;DIR.k=JSON.stringify(dirMe());
- if(DIR.p){DIR.m[S.id]=Object.assign(dirMe(),{ts:Date.now()});return dirPush()}
- if(DIR.c&&DIR.c.open){if(Date.now()-DIR.lt>90000){try{DIR.c.close()}catch(e){}DIR.c=null;SOC.dl=[];return dirStart()}try{if(!banLocked())DIR.c.send(Object.assign({t:'reg'},dirMe()))}catch(e){}return}
+ if(DIR.p){const pv=RG[S.id],hv=PV('lst')?2:PV('on')?1:0;delete DIR.m[S.id];delete DIR.hm[S.id];
+  if(banLocked())delete RG[S.id];
+  else{const now=Date.now(),r=Object.assign(dirMe(),{ls:hv?(pv?pv.ls:0):now});delete r.rm;if(hv<2)r.pf=pfMe();if(hv){r.hid=1;r.rls=now;if(hv===2)r.lst=1;DIR.hm[S.id]=Object.assign(dirMe(),{hv,ts:now})}else DIR.m[S.id]=Object.assign(dirMe(),{ts:now});RG[S.id]=r}
+  rgSave();return dirPush()}
+ if(DIR.c&&DIR.c.open){if(Date.now()-DIR.lt>90000){try{DIR.c.close()}catch(e){}DIR.c=null;SOC.dl=[];SOC.ol=[];return dirStart()}try{if(!banLocked())dirReg(DIR.c)}catch(e){}return}
  dirStart()}
 /* позвать друга в комнату (если комнаты нет, создаём её) */
 function invFriend(fid,cb){if(!S.fr.some(x=>x.id===fid))return cb('Это не друг');
- const send=code=>socAsk(fid,{t:'inv',code,id:S.id,n:S.nick},r=>cb(r&&r.t==='ack'?'Приглашение отправлено ✓':'Друга сейчас нет в сети'));
+ const send=code=>socAsk(fid,{t:'inv',code,id:S.id,n:S.nick},r=>cb(r&&r.t==='ack'?'Приглашение отправлено ✓':r&&r.t==='no'?'Друг не принимает приглашения':'Друга сейчас нет в сети'));
  if(net&&!net.spec)return send(net.code);if(net||obusy)return cb('Подожди секунду…');
  obusy=1;cb('Создаём комнату…');hostRoom(rcode(),4);const t0=Date.now(),iv=setInterval(()=>{if(net&&net.host){clearInterval(iv);send(net.code)}else if(!obusy||Date.now()-t0>12000){clearInterval(iv);obusy=0;cb('Не получилось создать комнату')}},250)}
 function invJoin(code){code=fixCode(code);if(!codeOk(code)||st!=='menu')return false;if(net&&net.code===code)return true;if(net)leave('');else show('online');obusy=1;joinRoom(code);return true}
@@ -3076,21 +3144,31 @@ function inbHide(){clearTimeout(inbTm);$('inb').hidden=true;inbK='';inbD=null}
 function inbGo(){const k=inbK,d=inbD;if(k==='inv'){if(st!=='menu'){$('inbt').textContent='Сначала закончи игру, потом нажми «Зайти»';return}inbHide();invJoin(d)}
  else if(k==='req'){inbHide();if(st==='menu'){accT='fr';show('acc')}}else inbHide()}
 /* ---- панель «Другие игроки» / «Позвать друга» ---- */
-function opnOpen(mode){opMode=mode;opM='';$('opn').hidden=false;opnRender();if(mode==='fr')friendsRefresh();else if(S.acc){dirStart();try{if(DIR.c&&DIR.c.open)DIR.c.send({t:'get'});else if(DIR.p)dirPush()}catch(e){}}}
+function opnOpen(mode){opMode=mode;opM='';$('opn').hidden=false;opnRender();if(mode==='fr')friendsRefresh();else if(mode==='pl'&&S.acc){dirStart();try{if(DIR.c&&DIR.c.open)DIR.c.send({t:'get'});else if(DIR.p)dirPush()}catch(e){}}}
 function opnClose(){$('opn').hidden=true;opMode=''}
 function opnRender(){const o=$('opn');if(!o||o.hidden)return;
+ if(opMode==='prv'){$('opt').textContent='Приватность';
+  $('opl').innerHTML=(S.acc?'':'<p>Аккаунта пока нет. Настройки сохранятся и заработают, когда ты его создашь.</p>')
+   +PRV.map(q=>'<div class="pl"><div class="pi"><b>'+q[1]+'</b><span>'+q[2]+'</span></div><button class="b'+(PV(q[0])?'':' s')+'" data-ac="pt" data-a="'+q[0]+'">'+(PV(q[0])?'Вкл':'Выкл')+'</button></div>').join('')
+   +'<button class="b s" data-ac="pfs">👁 Как меня видят другие</button><p class="gl">Друзья всегда видят, что ты в сети, и твою комнату. Скрытый инвентарь и статистика не уходят из игры никуда. Разработчик игры видит всех в списке игроков, даже скрывшихся (ник, персонаж и в сети ли), а скрытый инвентарь и статистику не видит. То, что другие успели увидеть раньше, у них может остаться.</p>';
+  return $('opm').textContent=opM}
+ if(opMode==='pf'){$('opt').textContent='Профиль';
+  $('opl').innerHTML='<div class="pfb">'+profHtml(opPf)+'</div><div class="pfa">'+frBtn(opPf)+(S.dev===1&&PROF[opPf]&&PROF[opPf].p?banBtn(opPf):'')+'</div><button class="b s" data-ac="pfb">← Назад</button>';
+  return $('opm').textContent=opM}
  if(opMode==='fr'){$('opt').textContent='Позвать друга';
   $('opl').innerHTML=(S.fr.length?S.fr.map(f=>{const p=SOC.pres[f.id],on=p&&p.on;return '<div class="pl">'+avImg(p&&p.ap?p.ap:chThumb(f.c),34)+'<div class="pi"><b>'+esc(f.n)+(p&&p.ti?ttChip(p.ti):'')+'</b><span>'+frSt(f)+'</span></div>'+(on?'<button class="b" data-ac="finv" data-a="'+f.id+'">Позвать</button>':'')+'</div>'}).join(''):'<p>Друзей пока нет. Добавь их через кнопку «Другие игроки» или по ID в «Аккаунте».</p>');
   return $('opm').textContent=opM}
  $('opt').textContent='Другие игроки';
  const rows=net?net.pl.map((p,i)=>p&&i!==net.slot&&!p.bot?p:null).filter(Boolean):[],seen=new Set(rows.map(p=>p.aid)),on=SOC.dl.filter(q=>!seen.has(q.id)),
-  fb=id=>!S.acc||!id||id===S.id?'':S.fr.some(f=>f.id===id)?'<span class="ps">друг ✓</span>':S.fp.includes(id)?'<span class="ps">запрос отправлен</span>':'<button class="b" data-ac="freq" data-a="'+id+'">В друзья</button>';
+  fb=frBtn,offl=SOC.ol.filter(q=>!seen.has(q.id)&&!BAN.l.some(e=>e.id===q.id)).slice(0,40);
  $('opl').innerHTML=(S.acc?'':'<p>Чтобы видеть игроков и добавлять их в друзья, создай аккаунт.</p><button class="b" data-ac="open">Создать аккаунт</button>')
-  +(rows.length?'<p class="gl">В этой комнате</p>'+rows.map(p=>'<div class="pl">'+avImg(p.ap&&AVRE.test(p.ap)?p.ap:chThumb(p.ch),34)+'<div class="pi"><b>'+esc(p.nick)+(p.ti?ttChip(p.ti):'')+'</b><span>'+(CH[p.ch]||CH.floppa).n+'</span></div>'+fb(p.aid)+banBtn(p.aid)+'</div>').join(''):'')
+  +(rows.length?'<p class="gl">В этой комнате</p>'+rows.map(p=>'<div class="pl">'+avImg(p.ap&&AVRE.test(p.ap)?p.ap:chThumb(p.ch),34)+'<div class="pi"'+(AIDRE.test(String(p.aid))?' data-ac="pf" data-a="'+p.aid+'"':'')+'><b>'+esc(p.nick)+(p.ti?ttChip(p.ti):'')+'</b><span>'+(CH[p.ch]||CH.floppa).n+'</span></div>'+fb(p.aid)+banBtn(p.aid)+'</div>').join(''):'')
   +(S.dev===1&&BAN.l.length?'<p class="gl">Забаненные · '+BAN.l.length+'</p>'+BAN.l.map(e=>'<div class="pl"><div class="pi"><b>'+esc(e.n)+'</b><span>'+esc(banInfo(e))+'</span></div><button class="b" data-ac="unban" data-a="'+e.id+'">Снять бан</button></div>').join(''):'')
-  +(S.acc?'<p class="gl">Сейчас в игре'+(on.length?' · '+on.length:'')+'</p>'+(on.length?on.map(q=>'<div class="pl">'+avImg(chThumb(q.c),34)+'<div class="pi"><b>'+esc(q.n)+(q.ti?ttChip(q.ti):'')+'</b><span>'+(q.rm?'в комнате '+q.rm:'в игре')+'</span></div>'+fb(q.id)+banBtn(q.id)+'</div>').join(''):'<p>'+((DIR.c&&DIR.c.open)||DIR.p?'Пока больше никого нет. Игроки появляются здесь, пока у них открыта игра.':'Подключаемся к списку игроков…')+'</p>'):'');
+  +(S.acc?'<p class="gl">Сейчас в игре'+(on.length?' · '+on.length:'')+'</p>'+(on.length?on.map(q=>'<div class="pl">'+avImg(avSrc(q.av||'c:'+q.c,'',q.c),34)+'<div class="pi" data-ac="pf" data-a="'+q.id+'"><b>'+esc(q.n)+(q.ti?ttChip(q.ti):'')+'</b><span>'+(q.rm?'в комнате '+q.rm:'в игре')+hvTag(q)+'</span></div>'+fb(q.id)+banBtn(q.id)+'</div>').join(''):'<p>'+((DIR.c&&DIR.c.open)||DIR.p?'Пока больше никого нет. Игроки появляются здесь, пока у них открыта игра.':'Подключаемся к списку игроков…')+'</p>')
+  +(offl.length?'<p class="gl">Не в сети · '+offl.length+'</p>'+offl.map(q=>'<div class="pl off">'+avImg(avSrc(q.av||'c:'+q.c,'',q.c),34)+'<div class="pi" data-ac="pf" data-a="'+q.id+'"><b>'+esc(q.n)+(q.ti?ttChip(q.ti):'')+'</b><span>'+(q.ls?'был(а) '+agoTxt(q.ls):'не в сети')+hvTag(q)+'</span></div>'+fb(q.id)+banBtn(q.id)+'</div>').join(''):'')
+  +(S.acc&&(on.length||offl.length||rows.length)?'<p class="gl">Нажми на игрока, чтобы открыть его профиль.</p>':''):'');
  $('opm').textContent=opM}
-function opbUpd(){const b=$('opb'),on=(scr==='main'&&st==='menu'&&!net)||(!!net&&!net.spec&&(scr==='room'||st==='play'||st==='pvp'||st==='over'));if(b&&b.hidden===on)b.hidden=!on;if(!on&&$('opn')&&!$('opn').hidden)opnClose()}
+function opbUpd(){const b=$('opb'),on=(scr==='main'&&st==='menu'&&!net)||(!!net&&!net.spec&&(scr==='room'||st==='play'||st==='pvp'||st==='over'));if(b&&b.hidden===on)b.hidden=!on;if(!on&&$('opn')&&!$('opn').hidden&&opMode!=='prv')opnClose()}
 /* ---- действия по кнопкам [data-ac] ---- */
 function accDo(k,a){
  if(k==='open'){if(st==='play'||st==='pvp'){opM='Аккаунт создаётся в меню: кнопка «Аккаунт» слева сверху.';return opnRender()}accT='me';opnClose();return show('acc')}
@@ -3115,6 +3193,11 @@ function accDo(k,a){
  if(k==='fdel'){if(accDel!==a){accDel=a;return accFrList()}S.fr=S.fr.filter(f=>f.id!==a);delete SOC.pres[a];accDel='';save();return accFrList()}
  if(k==='fplay')return invFriend(a,t=>{accFm=t;const m=$('acfm');if(m)m.textContent=t});
  if(k==='fjoin'){const p=SOC.pres[a];if(p&&p.rm&&!invJoin(p.rm)){accFm='Сначала закончи игру';const m=$('acfm');if(m)m.textContent=accFm}return}
+ if(k==='prv')return opnOpen('prv');
+ if(k==='pt'){if(PRK.includes(a)){S.pr=S.pr||{};S.pr[a]=S.pr[a]?0:1;save();opnRender();if(S.acc){DIR.k='';dirBeat()}}return}
+ if(k==='pf')return pfOpen(a,opMode==='prv'?'prv':'pl');
+ if(k==='pfs')return pfOpen(accId(),'prv');
+ if(k==='pfb')return opnOpen(opBack||'pl');
  if(k==='ban')return banTap(a);
  if(k==='unban'){if(S.dev!==1)return;opM='Снимаем бан…';opnRender();return banChange(a,'',false).then(m=>{opM=m;opnRender()})}
  if(k==='rfr')return opnOpen('fr');
@@ -3230,7 +3313,7 @@ function banLater(c,aid){if(c.ipP)c.ipP.then(()=>{if(c.open&&banMatch(aid,c.ipH|
 function banCheck(){const me=S.id&&BAN.l.find(e=>e.id===S.id);
  if(me)banFlSet(me.id);else{const f=banFl();if(f&&!BAN.l.some(e=>e.id===f))banFlSet('')}
  if(banLocked()){if(net)leave(BANMSG);inbShow('info',BANMSG,null)}
- if(DIR.p){let ch=0;for(const e of BAN.l)if(DIR.m[e.id]){delete DIR.m[e.id];ch=1}if(ch)dirPush()}
+ {let ch=0;for(const e of BAN.l){if(RG[e.id]){delete RG[e.id];ch=1}if(DIR.p&&(DIR.m[e.id]||DIR.hm[e.id])){delete DIR.m[e.id];delete DIR.hm[e.id];ch=1}}if(ch){rgSave();if(DIR.p)dirPush()}}
  opnRender()}
 async function banApply(d,t){if(typeof d!=='string'||d.length>40000||typeof t!=='string'||t.length>200)return false;
  if(!(await banVerify(d,t)))return false;let o;try{o=JSON.parse(d)}catch(e){return false}
@@ -3287,7 +3370,7 @@ mkPeer=function(id,ok,fail){if(banLocked()&&!(typeof id==='string'&&(id.startsWi
 const _errText=errText;
 errText=function(e){return e&&e.type==='banned'?BANMSG:_errText(e)};
 /* ---- запуск: друзья на связи, значок «Другие игроки» следит за комнатой ---- */
-ttSync();accBadge();banLoad();
+ttSync();accBadge();banLoad();rgLoad();
 setTimeout(socStart,1200);setInterval(()=>{socStart();dirStart();if(S.acc&&DIR.k&&DIR.k!==JSON.stringify(dirMe()))dirBeat();opbUpd()},4000);setInterval(dirBeat,20000);
 addEventListener('pageshow',socStart);addEventListener('online',socStart);
 setInterval(()=>{if(S.acc&&!document.hidden&&((scr==='acc'&&accT==='fr')||(opMode==='fr'&&$('opn')&&!$('opn').hidden)))friendsRefresh()},15000);
