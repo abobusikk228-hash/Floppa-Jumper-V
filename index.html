@@ -2878,7 +2878,10 @@ function draw(){
  for(const o of pops){ctx.fillStyle=o.c||(xm?'#ff9ec8':'#ffd23f');ctx.globalAlpha=Math.max(0,1-o.t/.9);const y=o.y-cam-o.t*45;const s=o.s||'+'+o.n;ctx.save();ctx.translate(o.x,y);const kk=1+.6*Math.max(0,1-o.t/.12);ctx.scale(kk,kk);ctx.strokeText(s,0,0);ctx.fillText(s,0,0);ctx.restore()}
  ctx.globalAlpha=1;
 }
-function loop(ts){const cap=S.fps;if(cap&&loop.f&&ts-loop.f<1000/cap-2){requestAnimationFrame(loop);return}loop.f=ts;if(cv.width<10)resize();const dt=Math.min(cap&&cap<60?1.25/cap:.033,(ts-(loop.l||ts))/1000);loop.l=ts;T+=dt;const ds=st==='play'?dt*dvTs():dt,sn=Math.max(1,Math.ceil(ds/.0185-1e-4)),sh=ds/sn;for(let i=0;i<sn;i++){if(st==='play')step(sh);else if(st==='over')fxAdv(sh);else if(st==='dark')dkStep(sh);else if(st==='fort')fzStep(sh);else if(st==='pvp')pvStep(sh)}if(net)vcTick(dt);if(shk>0)shk=Math.max(0,shk-dt);emoLoop(dt);dvHud(dt);try{draw()}catch(e){if(!loop.de){loop.de=1;console.error(e)}}xdecTick(dt);menuMusicTick();xmMusicTick();requestAnimationFrame(loop)}
+function loop(ts){try{loopB(ts);loop.ec=0}catch(e){loopErr(e)}requestAnimationFrame(loop)}
+function loopErr(e){loop.ne=(loop.ne||0)+1;loop.ec=(loop.ec||0)+1;if(loop.ne<=5)console.error(e);
+ if(loop.ec>=90&&st==='fort'&&typeof fzg!=='undefined'&&fzg){loop.ec=0;try{fzStop()}catch(_){}try{st='menu';show('fz')}catch(_){}}}
+function loopB(ts){const cap=S.fps;if(cap&&loop.f&&ts-loop.f<1000/cap-2)return;loop.f=ts;if(cv.width<10)resize();const dt=Math.min(cap&&cap<60?1.25/cap:.033,(ts-(loop.l||ts))/1000);loop.l=ts;T+=dt;const ds=st==='play'?dt*dvTs():dt,sn=Math.max(1,Math.ceil(ds/.0185-1e-4)),sh=ds/sn;for(let i=0;i<sn;i++){if(st==='play')step(sh);else if(st==='over')fxAdv(sh);else if(st==='dark')dkStep(sh);else if(st==='fort')fzStep(sh);else if(st==='pvp')pvStep(sh)}if(net)vcTick(dt);if(shk>0)shk=Math.max(0,shk-dt);emoLoop(dt);dvHud(dt);try{draw()}catch(e){if(!loop.de){loop.de=1;console.error(e)}}xdecTick(dt);menuMusicTick();xmMusicTick()}
 const km={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'j',KeyW:'j',Space:'j',Enter:'j',KeyF:'f',KeyE:'p',KeyQ:'h',KeyC:'c',ShiftLeft:'d',ShiftRight:'d',KeyZ:'z'};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(emoKey(e))return;const k=(st==='pvp'&&pv&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&({KeyQ:'d',KeyR:'z'})[e.code])||(st==='fort'&&fzg&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&({KeyR:'z',KeyX:'q'})[e.code])||km[e.code];if(!k)return;e.preventDefault();if(k==='f'||k==='p'||k==='h'||k==='d'||k==='z'||k==='q'){if(!e.repeat)({f:shoot,p:eat,h:hunt,d:pvDash,z:pvSlash,q:pvParry})[k]();return}keys[k]=1;
  if(k==='j'){jb=.12;if((scr==='main'||scr==='over')&&performance.now()-overAt>500)scr==='main'?show('mode'):start(scr==='over'&&xm?1:0)}});
@@ -3664,11 +3667,11 @@ function fzHostBoss(dt){const A=fzg.A,B=A.b;if(!B)return;
  // перчатки
  for(const g of A.gl)fzGlove(g,dt,B);
  // ударные волны по полу от упавшей перчатки: перепрыгни или увернись рывком
- for(let i=A.sk.length-1;i>=0;i--){const w=A.sk[i];w.t+=dt;w.x+=w.d*FZ_SKV*dt;
+ for(let i=A.sk.length-1;i>=0;i--){const w=A.sk[i];if(!w)continue;w.t+=dt;w.x+=w.d*FZ_SKV*dt;
   for(const P of fzg.P)if(fzAl(P,FZ_NF)&&Math.abs(P.x-w.x)<26&&P.y>FZ_GY-30&&!(w.h&(1<<P.s))){w.h|=1<<P.s;fzHitP(P.s,18,w.x,'k')}
   if(w.t>w.l||w.x<20||w.x>FZ_AR-20)A.sk.splice(i,1)}
  // пряники
- for(let i=A.pj.length-1;i>=0;i--){const p=A.pj[i];p.t+=dt;
+ for(let i=A.pj.length-1;i>=0;i--){const p=A.pj[i];if(!p)continue;p.t+=dt;
   if(p.rf){const dx=B.x-p.x,dy=B.y-p.y,d=Math.hypot(dx,dy)||1;p.vx=dx/d*(p.pf?640:560);p.vy=dy/d*(p.pf?640:560);p.x+=p.vx*dt;p.y+=p.vy*dt;
    if(d<64){fzBossHurt(p.pf?10:6,p.rf-1);A.pj.splice(i,1)}else if(p.t>6)A.pj.splice(i,1);continue}
   p.x+=p.vx*dt;p.y+=p.vy*dt;let dead=p.x<-20||p.x>FZ_AR+20||p.y>FZ_GY+10||p.t>9;
@@ -3713,7 +3716,7 @@ function fzGlove(g,dt,B){const A=fzg.A;g.t+=dt;
  else if(g.st===8){g.y=FZ_GY-34;if(g.t>=1.6){g.st=5;g.t=0}}}
 /* волны слэша игроков: летят вперёд, рубят огурцов, отбивают пряники, бьют оглушённые перчатки и самого Анонимуса */
 function fzZwStep(dt){const A=fzg.A,B=A.b;
- for(let i=A.zw.length-1;i>=0;i--){const w=A.zw[i];w.x+=w.d*FZ_ZV*dt;w.t+=dt;let dead=w.t*FZ_ZV>FZ_ZR||w.x<20||w.x>(w.fl===FZ_NF?FZ_AR:fzg.F[w.fl].L+40)+20;
+ for(let i=A.zw.length-1;i>=0;i--){const w=A.zw[i];if(!w)continue;w.x+=w.d*FZ_ZV*dt;w.t+=dt;let dead=w.t*FZ_ZV>FZ_ZR||w.x<20||w.x>(w.fl===FZ_NF?FZ_AR:fzg.F[w.fl].L+40)+20;
   for(const c of A.cs){if(c.fl!==w.fl||c.st===7||w.h.includes('c'+c.id))continue;if(Math.abs(c.x-w.x)<34&&w.y>FZ_GY-100){w.h.push('c'+c.id);fzCuHurt(c,2,w.d)}}
   for(const p of A.pj){if(p.rf||w.h.includes('p'+p.id))continue;if(Math.abs(p.x-w.x)<36&&Math.abs(p.y-w.y)<60){w.h.push('p'+p.id);fzReflect(p,w.o,0)}}
   if(w.fl===FZ_NF){
