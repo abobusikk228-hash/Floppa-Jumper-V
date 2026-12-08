@@ -1039,7 +1039,7 @@ $('rs').onclick=e=>{const b=e.currentTarget;
  if(b.dataset.c){{const k=S;S=DEF();for(const x of['acc','ap','fr','fi','fp','tt','ti','id','nick','as','fs'])S[x]=k[x]}save();gmPb=null;gmSync();updPel();box.dataset.pad=S.pad;hudC();applyCtl();sets();b.textContent='Готово: прогресс сброшен'}
  else{b.dataset.c=1;b.textContent='Точно? Нажми ещё раз'}};
 function updAm(){sT($('am'),ammo?(snowOn()?'Снежки ×':'Патроны ×')+ammo:'');$('fb').hidden=!ammo;$('fb').classList.toggle('gold',goldOn());$('fb').classList.toggle('mgl',gunOf()==='awp');$('fb').classList.toggle('gbs',gunOf()==='gbs');sH($('fb'),(snowOn()?'БРОСОК':'ВЫСТРЕЛ')+'<br>×'+ammo)}
-function updPel(){if(st==='pvp'&&pv){pvPelBtn();return}const n=avail();$('pb').hidden=n<1;sH($('pb'),'ПЕЛЬМЕНЬ<br>×'+n);sT($('bo'),bt>0?'Пельмень '+bt.toFixed(1)+' с':n?'Пельмени ×'+n:'')}
+function updPel(){if(st==='pvp'&&pv){pvPelBtn();return}if(st==='fort'&&fzg)return;const n=avail();$('pb').hidden=n<1;sH($('pb'),'ПЕЛЬМЕНЬ<br>×'+n);sT($('bo'),bt>0?'Пельмень '+bt.toFixed(1)+' с':n?'Пельмени ×'+n:'')}
 function eat(){if(st==='fort')return fzAct('p');if(st==='pvp')return pvHeal();if(st!=='play'||bt>0)return;if(avail()<1){if(S.pel>0)pops.push({x:P.x,y:P.y-66,t:0,s:'На продаже'});return}S.pel--;dqAdd('eat',1);save();bt=pelDur();updPel();snd('eat');pops.push({x:P.x,y:P.y-66,t:0,s:'Ням!'})}
 /* ===== ОНЛАЙН: WebRTC через PeerJS (бесплатный сервер PeerJS Cloud) ===== */
 const PFX='shlepa-jump-',ALPH='ABCDEFGHJKLMNPRSTUVWXYZ23456789';
