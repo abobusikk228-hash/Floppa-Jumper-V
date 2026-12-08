@@ -3438,6 +3438,8 @@ try{
 
 /* ===== v110: ТЁМНАЯ КРЕПОСТЬ (5 этажей по 500 м = 2500 м, свет и факелы, золотые огурцы, босс «Тёмный Анонимус», соло и кооп до 6 игроков) ===== */
 const FZ_L=12000,FZ_NF=5,FZ_MP=24,FZ_GY=520,FZ_Z=.72,FZ_SY=430,FZ_AR=2600,FZ_ZA=.5,FZ_AT=520,FZ_BD=380,FZ_BV=190,FZ_SPM=1.3,FZ_HW=12,FZ_PH=42,FZ_HP=100,FZ_TB=24,FZ_TMAX=6,FZ_TH=168,FZ_TW=32,FZ_RS=1.5,FZ_CHIP=.001,FZ_CD=50,FZ_INV=1.1,FZ_SKC=.42,FZ_SKA=.2,FZ_SR=90,FZ_WU=.6,FZ_BK=128,FZ_STEP=14,FZ_COY=.13,FZ_CUR=118,FZ_BH=240,FZ_SWT=.36,FZ_SW0=.07,FZ_PRT=.4,FZ_PRC=5,FZ_DT=.35,FZ_DD=170,FZ_DCD=1.2,FZ_DG=.3,FZ_ZCD=6,FZ_ZV=640,FZ_ZR=640,FZ_HEAL=20,FZ_PEL=3,FZ_EAT=.55,FZ_SKV=700,FZ_SKR=440,FZ_SWD=560,FZ_PGR=.3,FZ_PRA=3,FZ_AXH=.2,FZ_AXT=.5,FZ_WH=4,FZ_AXR=74,FZ_FSR=48,FZ_FSH=2,FZ_FT=6,FZ_TOT=FZ_NF*FZ_L/FZ_MP;
+/* v125: золотые огурцы опаснее — замечают с 480 px, бегут почти как герой (255 вдали / 190 вблизи), держат погоню до 2,6× дальности, при ударе делают выпад на 60 px, а на этаже их 4,6,8,10,12 */
+const FZ_CLG=60,FZ_CAG=480,FZ_CSR=255,FZ_CSA=190,FZ_CGV=2.6,FZ_CMN=300;
 const FZ_WALK=[[0,'pat'],[1,'aw'],[2,'ch'],[3,'wu'],[4,'sw'],[5,'rc'],[6,'stn'],[7,'dead']];
 let fzg=null;
 const fzName=(P)=>P&&P.ch==='snus'&&P.sk==='vasya'?'vasya':P&&P.ch||'floppa';
@@ -3479,6 +3481,10 @@ function fzGen(seed){
     const cr=[];for(let c=0;c<3;c++){const pts=[];let cx=-FZ_FSR+ra2(0,18),cy=ra2(0,6);for(let j=0,n=5+(R2()*3|0);j<n;j++){pts.push([Math.round(Math.max(-FZ_FSR,Math.min(FZ_FSR,cx))),Math.round(Math.max(0,Math.min(70,cy)))]);cx+=ra2(8,22);cy+=ra2(-10,24)}cr.push(pts)}
     clear(px-FZ_FSR-150,px+FZ_FSR+150);fs.push({x:px,r:FZ_FSR,st:0,t:0,dn:[],cr,tl:[],ft:[]});break}}
    fs.sort((a,b)=>a.x-b.x)}
+  /* v125: добавочные огурцы: до 4+2·этаж штук; не в ямах и не на ящиках, не у дверей и костра, ≥320 px от стены и разломов, ≥200 от кирки, друг от друга ≥300 (в конце — ≥220) */
+  {const R3=mulberry(((seed|0)^0x3c6ef372)+f*7919),want=4+2*f,ok=(px,mc)=>px>=1500&&px<=L-1500&&!bad(px)&&!(wall&&Math.abs(px-wall.x-22)<320)&&!(ax&&Math.abs(px-ax.hx)<200)&&!fs.some(q=>Math.abs(px-q.x)<q.r+320)&&!cu.some(c=>Math.abs(c.x-px)<mc);
+   for(let k=0;cu.length<want&&k<3000;k++){const px=Math.round(1500+R3()*(L-3000));if(ok(px,k<1500?FZ_CMN:220))cu.push({x:px})}
+   cu.sort((a,b)=>a.x-b.x)}
   const gp=pits.concat(fs.map(q=>[q.x-q.r,q.x+q.r])).sort((a,b)=>a[0]-b[0]);
   for(const q of gp){if(q[0]>a0)pl.push({x:a0,w:q[0]-a0,y:FZ_GY,h:600,k:0});a0=Math.max(a0,q[1])}
   pl.push({x:a0,w:L+600-a0,y:FZ_GY,h:600,k:0});
@@ -3595,7 +3601,7 @@ function fzAcNew(){const A={cs:[],pj:[],gl:[],zw:[],sk:[],hz:[],b:null,sn:null,i
  fzg.F.forEach((F,fl)=>F.cu.forEach(c=>A.cs.push(fzCuNew(A.id++,fl,c.x,0))));
  A.b={hp:FZ_BH,mh:FZ_BH,ph:1,st:'wait',t:0,bt:0,go:0,cd:1.2,nv:0,vt:0,x:FZ_AR-220,y:FZ_GY-150,hf:0,dead:0,pt:0,sc:5,on:0,fx:-1,sd:1,mc:0,vx:0};
  return A}
-function fzCuNew(id,fl,x,dk){return{id,fl,x,hx:x,y:FZ_GY,f:-1,hp:dk?2:3,st:0,t:0,dk:dk?1:0,hd:0,cd:0,sd:0}}
+function fzCuNew(id,fl,x,dk){return{id,fl,x,hx:x,y:FZ_GY,f:-1,hp:dk?2:3,st:0,t:0,dk:dk?1:0,hd:0,cd:0,sd:0,lg:0}}
 const fzAl=(P,fl)=>P&&P.al&&(fl==null||P.fl===fl);
 function fzNear(fl,x){let b=null,bd=1e9;for(const P of fzg.P){if(!fzAl(P,fl))continue;const d=Math.abs(P.x-x);if(d<bd){bd=d;b=P}}return b?[b,bd]:[null,1e9]}
 /* попадание по игроку; хост решает всё, включая парирование Хаги Ваги (1 раз, потом перезарядка) */
@@ -3621,19 +3627,20 @@ function fzHostCu(dt,occ){const A=fzg.A;
  for(let i=A.cs.length-1;i>=0;i--){const c=A.cs[i];
   if(c.st===7){c.t+=dt;if(c.t>1.2&&c.dk)A.cs.splice(i,1);continue}
   if(!occ[c.fl])continue;const F=fzg.F[c.fl];c.t+=dt;if(c.cd>0)c.cd-=dt;
-  const[tp,td]=fzNear(c.fl,c.x),rg=c.dk?fzRg():0,aggro=c.dk?1500:340,sp=c.dk?200*(1+.22*rg):150;
+  const[tp,td]=fzNear(c.fl,c.x),rg=c.dk?fzRg():0,aggro=c.dk?1500:FZ_CAG,sp=c.dk?200*(1+.22*rg):(td>230?FZ_CSR:FZ_CSA);
   if(c.st===0){c.x+=c.f*55*dt;if(c.x<c.hx-130||fzBlock(F,c.x,c.f)){c.f=1;if(c.x<c.hx-130)c.x=c.hx-130}else if(c.x>c.hx+130){c.f=-1}
    if(tp&&td<aggro){c.st=1;c.t=0;c.f=tp.x<c.x?-1:1;fzg.ev.push(['al',c.id,c.x])}}
   else if(c.st===1){if(c.t>.35){c.st=2;c.t=0}}
   else if(c.st===2){
-   if(!tp||td>aggro*1.7){c.st=0;c.hx=c.x;c.t=0}
+   if(!tp||td>aggro*(c.dk?1.7:FZ_CGV)){c.st=0;c.hx=c.x;c.t=0}
    else{const dx=tp.x-c.x;c.f=dx<0?-1:1;
     if(c.dk){if(td>30&&!fzBlock(F,c.x,c.f))c.x+=c.f*sp*dt;
      if(c.cd<=0&&Math.abs(dx)<40&&Math.abs(tp.y-c.y)<44){c.cd=.9/(1+.35*rg);fzg.ev.push(['sa',c.id,Math.round(c.x)]);if(fzHitP(tp.s,20,c.x,'d')===2){c.st=6;c.t=-.4;c.hd=1;fzCuHurt(c,1,-c.f,tp.s)}}}
     else{if(Math.abs(dx)>FZ_CUR-30&&!fzBlock(F,c.x,c.f))c.x+=c.f*sp*dt;
-     if(Math.abs(dx)<FZ_CUR-18&&Math.abs(tp.y-c.y)<90&&c.t>.25){c.st=3;c.t=0;c.hd=0}}}}
-  else if(c.st===3){if(c.t>=FZ_WU){c.st=4;c.t=0;fzg.ev.push(['sw',c.id,c.x])}}
-  else if(c.st===4){if(!c.hd&&c.t>=.06){c.hd=1;fzSwordHit(c)}if(c.t>=.16){c.st=5;c.t=0}}
+     if(Math.abs(dx)<FZ_CUR+FZ_CLG-24&&Math.abs(tp.y-c.y)<90&&c.t>.25){c.st=3;c.t=0;c.hd=0;c.lg=0}}}}
+  else if(c.st===3){if(c.t<.35&&tp&&Math.abs(tp.x-c.x)>12)c.f=tp.x<c.x?-1:1;if(c.t>=FZ_WU){c.st=4;c.t=0;const dl=tp?(tp.x-c.x)*c.f:0;c.lg=dl>0?Math.max(0,Math.min(FZ_CLG,dl-24)):0;fzg.ev.push(['sw',c.id,c.x])}}
+  else if(c.st===4){if(c.lg>0){if(fzBlock(F,c.x,c.f))c.lg=0;else{const m=Math.min(c.lg,FZ_CLG/.06*dt);c.x+=c.f*m;c.lg-=m}}
+   if(!c.hd&&c.t>=.06){c.hd=1;fzSwordHit(c)}if(c.t>=.16){c.st=5;c.t=0}}
   else if(c.st===5){if(c.t>=.55){c.st=2;c.t=0}}
   else if(c.st===6){if(c.t>=.6){c.st=2;c.t=0}}
   // ящик Анонимуса: вылет из пола, посадка, открытие, сборка огурца из металлолома (все события — по времени хоста)
@@ -3921,7 +3928,7 @@ function fzTips(dt,P){const g=fzg;
  const F=g.F[P.fl];
  if(!g.seen.dk&&!fzLit(F,P.x)&&P.tb+P.tn<=0&&P.al&&!F.arena){g.seen.dk=1;g.tip.push(['Без света ничего не видно. Спустись по лестнице (стрелка влево у начала этажа) и возьми факелы со стен: подпрыгни и коснись факела.',6])}
  if(!g.seen.tj&&P.al&&P.g&&!F.arena)for(const q of F.sc)if(!q.t&&Math.abs(q.x-P.x)<FZ_TW+14){g.seen.tj=1;g.tip.push(['Факел! Подпрыгни и коснись его, чтобы взять.',4.5]);break}
- if(!g.seen.cu&&P.al){for(const c of g.A.cs)if(c.fl===P.fl&&!c.dk&&c.st!==7&&Math.abs(c.x-P.x)<420){g.seen.cu=1;g.tip.push(['Золотой огурец! Замах — 0,6 с, удар отнимает половину HP. Прыгай сверху или бей, пока он замахивается.',6]);break}}
+ if(!g.seen.cu&&P.al){for(const c of g.A.cs)if(c.fl===P.fl&&!c.dk&&c.st!==7&&Math.abs(c.x-P.x)<420){g.seen.cu=1;g.tip.push(['Золотой огурец! Бегает почти как ты и делает выпад вперёд. Замах — 0,6 с (красная зона), удар отнимает половину HP. Прыгай сверху или бей, пока он замахивается.',6]);break}}
  if(!g.seen.wl&&F.wall&&!F.wall.b&&!P.ax&&P.al&&Math.abs(F.wall.x-P.x)<440){g.seen.wl=1;g.tip.push([F.ax&&F.ax.st===0?'Проход замурован кирпичами. Где-то на этаже лежит кирка: найди её и разбей стену.':'Проход замурован кирпичами.',6])}
  if(!g.seen.ax&&F.ax&&F.ax.st===0&&P.al&&Math.abs(F.ax.hx-P.x)<400){g.seen.ax=1;g.tip.push(['Кирка! Подбери её и разбей стену: 4 удара (УДАР). Пока кирка в руках, меч убран: ни парирования, ни слэша.',6.5])}
  if(!g.seen.fs&&P.al)for(const q of F.fs)if(Math.abs(q.x-P.x)<520){g.seen.fs=1;g.tip.push(['Разлом в полу! Всё в радиусе 2 метров неустойчиво: пол затрясётся на 2 секунды и начнёт обваливаться. Не стой на нём: пробеги или перепрыгни.',7]);break}
@@ -3960,9 +3967,9 @@ function fzFx(e){const g=fzg,k=e[0],B=g.A&&g.A.b;
   for(let i=0;i<9;i++)g.fx.push({k:'brk',x:e[1]+(Math.random()-.5)*50,y:FZ_GY-30-Math.random()*120,vx:(e[1]<FZ_AR/2?1:-1)*(40+Math.random()*220),vy:-60-Math.random()*200,t:0,l:1.1,r:0,vr:(Math.random()-.5)*12,s:4+Math.random()*5})}
  else if(k==='sq'){fzSnd('dread',.6);const q=g.A.sn;if(q)fzRing(q.x,q.y,'#9be04a',110,.6)}
  else if(k==='nw'){fzSnd('dread',.6);const q=g.A.sn;if(q)fzRing(q.x,q.y,'#c8ff6a',90,.7)}
- else if(k==='sg'){fzSnd('whoosh',.6);fzSpark(e[1],e[2],10,240,'#9be04a',.4)}
+ else if(k==='sg'){fzSnd('blub',.8);fzSpark(e[1],e[2],10,240,'#9be04a',.4)}
  else if(k==='sd'){const v=fzDv(e[1]);fzSnd('splat',v);g.sh=Math.max(g.sh,.1*v);fzSpark(e[1],FZ_GY-8,14,300,'#9be04a',.5);fzSpark(e[1],FZ_GY-8,6,200,'#2b3a12',.5);fzRing(e[1],FZ_GY-6,'#9be04a',FZ_PDR*1.2,.45)}
- else if(k==='nf'){fzSnd('fire',.7);fzSnd('whoosh',.4);fzSpark(e[1],e[2],12,300,'#c8ff6a',.4)}
+ else if(k==='nf'){fzSnd('tin',.9);fzSnd('whoosh',.3);fzSpark(e[1],e[2],12,300,'#c8ff6a',.4)}
  else if(k==='vt')fzSnd('whoosh',.8);else if(k==='sv'){fzSnd('whoosh',.9);g.sh=Math.max(g.sh,.2)}else if(k==='su'||k==='sp')fzSnd('dread',.5);
  else if(k==='cs'){const v=fzDv(e[2]);if(v>.25){fzSnd('door',v);fzSnd('whoosh',.6*v)}fzSpark(e[2],FZ_GY-6,16,230,'#ffb27a',.5);fzRing(e[2],FZ_GY-6,'#ff9a5a',74,.4)}
  else if(k==='cl'){const v=fzDv(e[2]);if(v>.25)fzSnd('boom',v);g.sh=Math.max(g.sh,.32*v);fzSpark(e[2],FZ_GY-4,16,260,'#9a95a8',.6);fzSpark(e[2],FZ_GY-4,8,200,'#ffd88a',.4);fzRing(e[2],FZ_GY-6,'#c4bfd2',90,.45);for(let i=0;i<5;i++)g.fx.push({k:'brk',x:e[2]+(Math.random()-.5)*40,y:FZ_GY-8,vx:(Math.random()-.5)*260,vy:-60-Math.random()*140,t:0,l:.9,r:0,vr:(Math.random()-.5)*12,s:3+Math.random()*3})}
@@ -4129,7 +4136,7 @@ function fzCuGlow(c){const x=c.x,f=c.f||-1,dk=c.dk,st=c.st;if(st===7)return;if(s
  if(dk){fzEyeGlow(x,f,c.id,1);const A=fzRoArm(c);{const sx_=x+f*A.wx,sy_=FZ_GY+A.wy;ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,170,90,'+(.2+.14*Math.sin(T*9+c.id)+(A.at?.35:0))+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(sx_,sy_,14,0,7);ctx.stroke();ctx.restore()}if(A.at&&A.att>.03&&A.att<.42){const wx=x+f*A.wx,wy=FZ_GY+A.wy;ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,225,160,'+(.9*(1-A.att/.42))+')';ctx.lineWidth=1.4;ctx.beginPath();for(let i=0;i<7;i++){const a=(f>0?-.9:Math.PI+.9)+(Math.random()-.5)*2.4,l=5+Math.random()*13;ctx.moveTo(wx+f*8,wy+3);ctx.lineTo(wx+f*8+Math.cos(a)*l,wy+3+Math.sin(a)*l)}ctx.stroke();const g2=ctx.createRadialGradient(wx,wy,2,wx,wy,24);g2.addColorStop(0,'rgba(255,170,70,'+.5*(1-A.att/.42)+')');g2.addColorStop(1,'rgba(255,120,30,0)');ctx.fillStyle=g2;ctx.fillRect(wx-24,wy-24,48,48);ctx.restore()}}
  else{ctx.fillStyle='rgba(255,60,40,.95)';const ey=FZ_GY-34;ctx.beginPath();ctx.arc(x+f*4,ey,2.6,0,7);ctx.arc(x+f*10,ey,2.6,0,7);ctx.fill()}
  if(!dk){ctx.fillStyle='rgba(255,200,60,.08)';ctx.beginPath();ctx.arc(x,FZ_GY-26,46,0,7);ctx.fill()}
- if(st===3&&!dk){const a=Math.min(1,c.t/FZ_WU);ctx.fillStyle='rgba(255,40,30,'+(.1+.32*a)+')';ctx.fillRect(f>0?x:x-FZ_CUR,FZ_GY-70,FZ_CUR,70);
+ if(st===3&&!dk){const a=Math.min(1,c.t/FZ_WU);ctx.fillStyle='rgba(255,40,30,'+(.1+.32*a)+')';ctx.fillRect(f>0?x:x-FZ_CUR-FZ_CLG,FZ_GY-70,FZ_CUR+FZ_CLG,70);
   ctx.fillStyle='rgba(255,70,50,'+(.5+.5*a)+')';ctx.font='900 24px Arial Black,sans-serif';ctx.textAlign='center';ctx.fillText('!',x,FZ_GY-74-8*a)}
  if(st===4&&!dk){ctx.fillStyle='rgba(255,220,140,'+(.55*(1-c.t/.16))+')';ctx.beginPath();ctx.arc(x+f*12,FZ_GY-30,FZ_CUR,f>0?-1.5:Math.PI-1.1,f>0?1.1:Math.PI+1.5,f<0);ctx.lineTo(x+f*12,FZ_GY-30);ctx.fill()}
  if(st===1){ctx.fillStyle='#ffd23f';ctx.font='900 22px Arial Black,sans-serif';ctx.textAlign='center';ctx.fillText('!',x,FZ_GY-62)}}
@@ -4491,11 +4498,25 @@ function fzSnd(k,v){if(!fzg&&k!=='x')return;v=v==null?1:v;
   case'pop':snd('jump',1.1,1.2);break;
   case'pick':snd('equip',.9);break;
   case'saw':snd('parry',.38,2.3);dkSfx('swish',.45);break;
-  case'splat':snd('crumble',.55*v,1.3);dkSfx('swish',.4*v);break;
+  case'splat':fzSyn('splat',v);break;
   case'ignite':dkSfx('swish',.5);break;
   case'alert':snd('knock',.9,1.5);break;
-  case'fire':snd('pel',.8,.9);break;
+  case'fire':fzSyn('lob',.9*v);break;
+  case'tin':fzSyn('tin',v);break;
+  case'blub':fzSyn('blub',v);break;
   case'rub':snd('crumble',.6*v,.85+Math.random()*.5);break}}
+/* v124: собственные короткие звуки боя (синтез WebAudio): «пельмень» на каждый выстрел надоел. Тон чуть гуляет, чтобы очередь не звучала как копипаста */
+let fzNz=null;
+function fzSyn(k,v){if(!S.snd||!AC)return;v=v==null?1:v;if(!(v>.02))return;
+ try{if(AC.state!=='running')AC.resume();const t0=AC.currentTime,sr=AC.sampleRate;
+  if(!fzNz){fzNz=AC.createBuffer(1,sr,sr);const c=fzNz.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+  const noise=(type,f0,f1,d,gn,q)=>{const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=fzNz;s.loop=true;f.type=type;if(q)f.Q.value=q;f.frequency.setValueAtTime(f0,t0);f.frequency.exponentialRampToValueAtTime(f1,t0+d);g.gain.setValueAtTime(gn*v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t0,Math.random()*.4);s.stop(t0+d+.03)};
+  const tone=(type,f0,f1,d,gn)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f1,t0+d);g.gain.setValueAtTime(gn*v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.03)};
+  const r=.92+Math.random()*.16;
+  if(k==='lob'){tone('sine',210*r,55*r,.17,.7);noise('lowpass',1800,300,.14,.45)}                       // пряник вылетает из руки: глухой «тумп» и выдох
+  else if(k==='tin'){tone('triangle',1700*r,1100*r,.11,.2);noise('bandpass',4000,1500,.08,.3,1.8);tone('sine',180*r,75*r,.1,.4)} // банки Снюсоеда: жестяной «тинь» с глухим щелчком
+  else if(k==='blub'){tone('sine',460*r,140*r,.13,.45);noise('bandpass',1000,400,.1,.25,1.3)}            // плевок вылетает: булькающий «плюк»
+  else if(k==='splat'){noise('lowpass',1200,200,.22,.6);tone('sine',160*r,60*r,.18,.5);noise('bandpass',2600,800,.07,.2,1)}}catch(e){}}
 /* ===== музыка: прохождение (Wolf Mother) и бой с Тёмным Анонимусом (Why So Scared) ===== */
 const FZ_MV={fzm1:.62,fzm2:.85};let fzMs=null;
 const fzFail={};
