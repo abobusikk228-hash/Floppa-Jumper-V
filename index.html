@@ -3395,9 +3395,9 @@ function dvAct(k,a){if(S.dev!==1)return false;
  return true}
 try{$('dvl').addEventListener('toggle',e=>{const t=e&&e.target;if(t&&t.dataset&&t.dataset.k){DVOP[t.dataset.k]=t.open?1:0;if(t.open&&t.dataset.k==='gh')ghRefresh()}},true)}catch(e){}
 $('rp').onclick=hostPvp;
-/* боты: только хост комнаты с кодом, и только у того, кто ввёл особый код (S.inf); в комнатах быстрого поиска и во время боя нельзя */
+/* боты: только хост комнаты с кодом, и только у того, кто ввёл особый код (S.inf) или у тестера (титул «Тестер»); в комнатах быстрого поиска и во время боя нельзя */
 const BOTN=['Бот Вася','Бот Петя','Бот Маша','Бот Коля','Бот Лена'];
-const botOk=lobby=>!!net&&net.host&&!!S.inf&&!/^Q\d$/.test(String(net.code))&&!net.pl.some(p=>p&&p.a)&&(lobby||!pv);
+const botOk=lobby=>!!net&&net.host&&(!!S.inf||(Array.isArray(S.tt)&&S.tt.includes('tst')))&&!/^Q\d$/.test(String(net.code))&&!net.pl.some(p=>p&&p.a)&&(lobby||!pv);
 function botAdd(){if(!botOk())return;let s=1;while(s<6&&net.pl[s])s++;if(s>5)return;
  const used=net.pl.filter(p=>p&&p.bot).map(p=>p.nick),ks=Object.keys(CH),ch=ks[Math.random()*ks.length|0],n0=net.pl.filter(p=>p&&p.tm!==1).length,n1=net.pl.filter(p=>p&&p.tm===1).length;
  net.pl[s]={nick:BOTN.find(x=>!used.includes(x))||'Бот '+s,ch,sk:SK[ch]?ch:'classic',m:0,a:0,pid:'',v:0,tm:n0<=n1?0:1,bot:1};sendLobby()}
