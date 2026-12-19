@@ -2707,9 +2707,13 @@ function rr3Open(t,p,fin){
   flashes:[],sparks:[],smoke:[],glow:[],steam:[],rings:[],trail:[],ts:1,slow:null,spd:1,mute:false,busy:0,sel:-1,known:null,pour:null,shells:[],tipPc:null,ember:null,cm:[{a:0},{a:0}],pads:[0,1].map(()=>[0,1,2,3,4].map(()=>({o:0,l:0,it:null,dx:0,dy:0,dz:0,yaw:0,tilt:0,roll:0,sc:1,flat:1,sel:0,glint:0}))),
   m:null,over:0,win:false,lines:0,mode:''};
  const tws=[];
- const tw=(o,to,dur,ease,upd)=>new Promise(res=>{if(R.sk)dur*=.03;const from={},keys=Object.keys(to);for(const k of keys){const v=o[k];from[k]=Array.isArray(v)?v.slice():v}tws.push({o,to,from,keys,t:0,d:Math.max(dur,1e-4),e:ease||RR3E.io,res,upd})});
+ const tw=(o,to,dur,ease,upd)=>new Promise(res=>{if(R.sk)dur*=.03;dur*=(R.tk||1);const from={},keys=Object.keys(to);for(const k of keys){const v=o[k];from[k]=Array.isArray(v)?v.slice():v}tws.push({o,to,from,keys,t:0,d:Math.max(dur,1e-4),e:ease||RR3E.io,res,upd})});
  const W=s=>tw({},{},s);
- const snd2=(k,v,r)=>{if(!R.sk&&!R.dead&&!R.mute)snd(k,v,(r||1)*R.spd)};
+ /* Все звуки комнаты собраны только из твоих записей (выстрел, помпа, возрождение): короткие куски с другой высотой.
+    [запись, начало, длина, скорость, громкость, фильтр] */
+ const SMAP={click:['sgpumpA',.17,.06,2,.45],tick:['sgpumpA',.17,.035,2.6,.4],knock:['sgpumpB',.14,.09,.8,.7],clink:['sgpumpA',.17,.08,3.2,.5,['highpass',1800]],pop:['sgpumpB',.14,.05,1.5,.5],shut:['sgpumpB',.12,.13,.55,.8],door:['sgpump',0,.55,.6,.7],
+  whoosh:['sgblast',.85,.5,1.3,.22,['lowpass',3200]],ding:['medic',.05,.8,1,.5],ok:['medic',.05,.5,1.6,.4],dread:['medic',1,.9,.55,.5],hit:['sgpumpB',.1,.12,.5,.9],bub:['sgpumpB',.1,.13,.4,.8],swing:['sgblast',.85,.3,1.8,.2,['lowpass',5000]],tear:['sgpumpA',0,.2,1.5,.5]};
+ const snd2=(k,v,r)=>{if(R.sk||R.dead||R.mute)return;const m=SMAP[k],sp=R.spd||1;if(m){if(typeof sndSl==='function')sndSl(m[0],(v==null?1:v)*m[4],(r||1)*m[3]*sp,m[1],m[2],m[5])}else snd(k,v,(r||1)*sp)};
  let musInfo=null;
  try{if(typeof pvAudioLoad==='function')for(const k of['sgblast','sgpump','medic','sgpumpA','sgpumpB'])pvAudioLoad(k)}catch(e){}
  if(typeof AC!=='undefined'&&AC){try{window.RR3BUS=AC.createGain();window.RR3BUS.connect(AC.destination)}catch(e){window.RR3BUS=null}}
@@ -3240,7 +3244,7 @@ function ring(p,rad,c,flat,sec){const q={p:p.slice(),rad,c,flat,u:0,a:.9};R.ring
    if(res.hit)snd2('dread',.3,1.2);else snd2('ok',.45,1.1);
    hudSay(res.hit?'Сейчас в стволе боевой патрон.':'Сейчас в стволе холостой патрон.','Лупа',2400)}
   else hudSay('Торговец заглянул в ствол.','',1900);
-  await W(1.25);
+  await W(1.7);
   if(pk){await tw(pk,{s:0},.2,RR3E.i);rmv(R.shells,pk)}
   snd2('sgpumpB',1);await tw(g,{pump:0},.18,RR3E.i);await W(.1);
   await Promise.all([pose(REST,.65,RR3E.io),cam(CAMP.slice(),CAMT.slice(),56,.7,0,RR3E.io)]);snd2('knock',.5,1.1);
@@ -3378,8 +3382,9 @@ function ring(p,rad,c,flat,sec){const q={p:p.slice(),rad,c,flat,u:0,a:.9};R.ring
   tw(q,{l:0},.42,RR3E.io);tw(q,{o:0},.5,RR3E.io);await W(.9);if(p===0)await cam(CAMP.slice(),CAMT.slice(),56,.6,0,RR3E.io)}
  async function useItem(p,slot){const m=R.m,kind=m.inv[p][slot],res=rr3Use(m,p,slot);if(!res)return null;
   R.busy=1;chip((p===0?'Ты используешь: ':'Торговец использует: ')+NAME[kind].toLowerCase());tip('');hudSay('');
-  const q=R.pads[p][slot];snd2('whoosh',.3,1.3);await tw(q,{dy:.1,sc:1.25,sel:0},.4,RR3E.o);
+  const q=R.pads[p][slot];R.tk=kind==='cig'?.44:.56;snd2('whoosh',.3,1.3);await tw(q,{dy:.1,sc:1.25,sel:0},.4,RR3E.o);
   if(kind==='loupe')await fxLoupe(p,slot,res);else if(kind==='kvas')await fxKvas(p,slot,res);else if(kind==='cig')await fxCig(p,slot,res);else if(kind==='knife')await fxKnife(p,slot,res);else await fxCuffs(p,slot,res);
+  R.tk=1;
   if(res.empty){await loadGun(false);if(!R.noItems)await dealItems(rr3Deal(m))}
   hudSay('');chip('');R.busy=0;return res}
  async function uncuff(w){const c=R.cm[w];snd2('clink',.6,1.1);ring(CMK[w].p,.34,[.8,.9,1],false,.5);await tw(c,{a:0},.4,RR3E.i);cuffUi();
@@ -5887,6 +5892,12 @@ function audioInit(){if(AC)return;const C=window.AudioContext||window.webkitAudi
 function audioUnlock(){audioInit();if(AC&&AC.state!=='running'){try{AC.resume()}catch(e){}}}
 function snd(k,v,r){if(!S.snd||!AC||!SB[k])return;if(AC.state!=='running'){try{AC.resume()}catch(e){}}
  try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=SB[k];if(r>0)s.playbackRate.value=r;g.gain.value=(SVOL[k]||.7)*(v==null?1:v);s.connect(g);g.connect(window.RR3BUS||AC.destination);s.start(0)}catch(e){}}
+/* кусок записи: k — запись, o — с какой секунды, d — сколько секунд, r — скорость (высота), f — фильтр [тип, частота] */
+function sndSl(k,v,r,o,d,f){if(!S.snd||!AC||!SB[k])return;if(AC.state!=='running'){try{AC.resume()}catch(e){}}
+ try{const b=SB[k],s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime,rt=r>0?r:1,of=Math.min(o||0,b.duration-.01),du=Math.max(.02,Math.min(d||b.duration,b.duration-of)),L=du/rt,vv=(SVOL[k]||.7)*(v==null?1:v);
+  s.buffer=b;s.playbackRate.value=rt;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vv,t+.004);g.gain.setValueAtTime(vv,t+Math.max(.006,L-.025));g.gain.linearRampToValueAtTime(0,t+L);
+  let out=s;if(f){const fl=AC.createBiquadFilter();fl.type=f[0];fl.frequency.value=f[1];s.connect(fl);out=fl}
+  out.connect(g);g.connect(window.RR3BUS||AC.destination);s.start(t,of,du)}catch(e){}}
 /* ===== МУЗЫКА В МЕНЮ (тихий фон, зациклена) ===== */
 const XMENU_G=.72,MUS_LEN=56.02,MUS_VOL=[0,.38,.8],MUS_TXT=['выкл','тихо','громче'];
 let mm=null;
